@@ -1,0 +1,33 @@
+name: Verify article and finite checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify the manifest and replay every finite check
+        run: |
+          sha256sum --strict --check SHA256SUMS
+          python3 -IB verify.py
+      - name: Build the manuscript
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended lmodern
+          export SOURCE_DATE_EPOCH=1798588800 FORCE_SOURCE_DATE=1 TZ=UTC
+          mkdir -p build
+          for pass in 1 2 3; do
+            pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=build arcs.tex
+          done
+          if grep -aE 'Warning|Overfull|Underfull|Missing character|undefined references|multiply defined' build/arcs.log; then
+            exit 1
+          else
+            test "$?" -eq 1
+          fi

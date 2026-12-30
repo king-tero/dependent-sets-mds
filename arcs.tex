@@ -1,0 +1,2241 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{17,62,94}
+\definecolor{link}{RGB}{11,83,103}
+\usepackage[colorlinks,linkcolor=ink,citecolor=link,urlcolor=link,
+            bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\newcommand{\printdoi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,\nolinkurl{#1}}}
+\hypersetup{pdftitle={Dependent sets beyond the linear MDS bound},pdfauthor={Bernardo Quintero}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbf F}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\norm}[1]{\mathrm N(#1)}
+\newcommand{\diff}{\mathop{}\!\mathrm{d}}
+\newcommand{\rnk}{\operatorname{rank}}
+\newcommand{\lin}{\mathcal L}
+\newcommand{\PG}{\mathrm{PG}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Dependent sets beyond the linear MDS bound}
+\fancyhead[R]{\small\color{ink}Bernardo Quintero}
+
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\title{Dependent sets beyond the linear MDS bound}
+\author{Bernardo Quintero\quad
+  \href{https://orcid.org/0009-0001-4667-150X}{\small ORCID 0009-0001-4667-150X}}
+\date{30 December 2026}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Among matrices over $\F_q$ with $d+1$ rows and $q+2$ columns,
+how few maximal minors can vanish? For $3\le d\le c\sqrt q$,
+with $c>0$ absolute, we determine the minimum exactly. It equals
+the smallest number of $d$-element subsets of the field with a
+prescribed sum. Every minimizer contains $q+1$ columns in general
+position, a conclusion that persists for several extra columns.
+We first prove a stability theorem in projective three-space,
+allowing even collinear triples. In odd order we interpolate
+quotients of tangent products. In even order we combine parity
+corrections across many projections. To treat growing dimensions
+we lift the three-dimensional result through simultaneous projections
+from large subsets of the columns. We apply spatial stability to common
+four-sets in inversive planes. An appendix uses this application to force
+many copies of $K_{4,4}$ in two layers of a norm graph with matching directions.
+\end{abstract}
+
+\section{The first singular minors}\label{sec:intro}
+
+Over $k=\F_q$ it is easy to choose $q+1$ columns of height $d+1$
+so that every $d+1$ are independent. Take
+\begin{equation}\label{eq:nrc}
+            (1,u,\ldots,u^d)^{\mathsf T}\quad(u\in k),
+            \qquad (0,\ldots,0,1)^{\mathsf T}.
+\end{equation}
+A matrix of this kind generates a linear maximum distance separable
+(MDS) code. The length problem asks whether one can have another
+column while keeping every maximal minor nonzero. We ask how many
+minors must vanish if we insist on that extra column and allow
+\emph{all} the columns to change.
+
+For a matrix $M$ with $d+1$ rows, write $B(M)$ for the number of
+sets of $d+1$ column indices giving a zero determinant. We impose
+no assumptions on the rank or on repeated or zero columns.
+Put
+\[
+ H_d(q)=\min_{\lambda\in k}
+       \#\left\{U\subset k: |U|=d,\ \sum_{u\in U}u=\lambda\right\}.
+\]
+
+\begin{thm}\label{th:one}
+There is an absolute $c>0$ such that for every prime power $q$
+and every integer $3\le d\le c\sqrt q$,
+\[
+           \min_{M\in k^{(d+1)\times(q+2)}} B(M)=H_d(q).
+\]
+\end{thm}
+
+For the upper bound append $(0,\ldots,0,1,\lambda)^{\mathsf T}$
+to~\eqref{eq:nrc}. A hyperplane through the last two columns
+of the enlarged matrix corresponds to a polynomial of degree
+at most $d-2$, so it cannot contain $d-1$ distinct finite points
+of~\eqref{eq:nrc}. A hyperplane through $d$ finite points
+corresponds to the polynomial with those roots. Its two leading
+coefficients show that it contains the appended column exactly
+when the roots sum to $\lambda$.
+
+If the characteristic $p$ does not divide $d$, translation shows that
+$H_d(q)=\binom qd/q$. When $p\mid d$ put
+$C=(-1)^{d+d/p}\binom{q/p}{d/p}$. Then
+\begin{equation}\label{eq:subset}
+ H_d(q)=\frac1q\left(\binom qd+\min\{(q-1)C,-C\}\right).
+\end{equation}
+We recall the short character calculation in Section~\ref{sec:point}.
+Thus for four rows the answer is $(q-1)(q-2)/6$ except in
+characteristic three, where it is $q(q-3)/6$.
+
+A set in $\PG(d,q)=\PP^d(k)$ is an \emph{arc} if every $d+1$
+of its points are independent. We call an arc of size $q+1$ a
+\emph{full arc}. The points of~\eqref{eq:nrc} form the rational
+points of a normal rational curve. We include its projective
+transforms over $k$ in this terminology.
+
+\begin{thm}\label{th:several}
+There is an absolute $c>0$ such that if $d\ge3$, $a\ge1$ are
+integers and $ad\le c\sqrt q$, every minimizer of $B(M)$ with
+$d+1$ rows and $q+1+a$ columns is projectively simple and contains
+a full arc. For $d\ge4$ the arc consists of the rational points
+of a normal rational curve over $k$. Here projectively simple
+means that the columns are nonzero and pairwise nonproportional.
+\end{thm}
+
+In particular we will show that, uniformly for $ad=o(\sqrt q)$,
+\begin{equation}\label{eq:asymp}
+       \min_M B(M)=\bigl(a+o(1)\bigr)\binom qd/q .
+\end{equation}
+The error inside parentheses is additive even when $a$ grows.
+The constants $c$ in the two theorems are existential. We prove
+the assertions along every sequence with $ad/\sqrt q\to0$.
+If there were no absolute constant, counterexamples with
+$ad/\sqrt q\le1/j$ for successive $j$ would give such a sequence,
+necessarily with $q\to\infty$.
+
+There is also a high-rank version of the numerical minimum.
+For $n$ columns, passing from a full-row-rank matrix to a basis
+matrix of its kernel exchanges the roles of a set of column
+indices and its complement. Indeed a dependence supported in
+the first set is a nonzero kernel vector vanishing on the second.
+Thus the two corresponding maximal minors vanish together.
+Rank-deficient matrices have all such minors zero and cannot
+minimize the count. In particular the answer of
+Theorem~\ref{th:one} also holds for $q+1-d$ rows and $q+2$ columns.
+
+\subsection{Stability in three-space}
+
+The main step takes place in dimension three. Given a set $D$
+of points in $\PG(3,q)$, write $B(D)$ for the number of coplanar
+four-element subsets, consistently with our matrix convention.
+We call an ordered triple of distinct points \emph{bad} if its
+points lie in a plane with a fourth point of $D$. Write $T(D)$
+for the number of bad triples. If $|D|\ge4$ every collinear
+triple is bad. Each triple counts once however many planes
+contain it, so $T(D)\le24B(D)$.
+
+\begin{thm}[Stability]\label{th:main}
+Let $q$ tend to infinity through prime powers. Suppose that
+\[
+          |D|\ge q-o(\sqrt q),\qquad T(D)=o(q^{5/2}).
+\]
+For all sufficiently large $q$ there is a unique full arc $A$
+meeting $D$ in more than $3q/4$ points. Write
+$t=|D\setminus A|$ and $r=|A\setminus D|$. Then
+\[
+ t+r=o(\sqrt q),\qquad
+ T(D)=4tq^2+O\bigl(t(t+r+1)q\bigr).
+\]
+In particular $t$ is the nearest integer to $T(D)/(4q^2)$.
+\end{thm}
+
+For example, $|D|=q+O(h)$ and $T(D)=O(hq^2)$, with
+$1\le h=o(\sqrt q)$, imply $|D\triangle A|=O(h)$.
+The statistic gives the number of points to remove without
+requiring the bad triples to concentrate at specified centres.
+
+\subsection{Relation to earlier work}
+
+The length question is the linear MDS conjecture.
+In December 2026 Chen, Huang, Wu and Zhang~\cite[Theorem 1.1]{CHWZ}
+gave a preprint treating all dimensions and characteristics.
+Our result is quantitative in a range of ranks. We prove a
+lower bound on the number of singular minors and describe the
+minimizers. The proof does not use the general length theorem.
+
+Our examples use Roth--Lempel codes~\cite{RL} with all finite
+parameters present. The relevant weights were counted by Han
+and Fan~\cite[Theorem~2]{HF} for $\lambda=0$. For nonzero
+parameters see Xu and Zhou~\cite{XZ}. Both counts also follow
+from Liang and Liao~\cite[Theorem~4.1]{LL}. In their notation take
+rank $d+1$ and the matrix $\left(\begin{smallmatrix}0&1\\1&\lambda\end{smallmatrix}\right)$.
+Divide the number of words of weight $q+1-d$ by $q-1$.
+Indeed, such a word has $d+1$ zeros, and these columns span a
+unique hyperplane with $q-1$ nonzero scalar representatives.
+The prescribed-sum formula is due to Li and Wan~\cite[Theorem~1.2]{LW}.
+See also Kosters~\cite{K} for the character argument.
+We minimize over unrestricted matrices and show a uniform
+separation away from tangents in growing dimension. In three-space
+the numbers of planes through a point off a twisted cubic that
+meet the cubic in three points are known in detail
+\cite[Theorems 3.1 and 3.2]{BDMP}. We have to recover the arc
+before any such enumeration can be applied.
+
+In three-space the extension theorems of Thas and Storme--Thas
+\cite[Theorem 11]{T}, \cite[Theorem A]{ST} already put every
+arc of size $q-o(\sqrt q)$ in a full arc. The full arcs are known
+by the work of Segre and Casse--Glynn~\cite[Theorem 10]{T}, \cite{CG}.
+For $d\ge4$, Thas in odd order and Storme and Thas in even order
+already give both classification and extension in our range
+\cite[Theorems~15(b,c) and 16(b,c), pp.~322--323]{T}.
+For instance the full-arc conclusions hold for $q>(4d-23/4)^2$
+in odd order and $q>(2d-7/2)^2$ in even order. The extension
+statements cover arcs of size $q-o(\sqrt q)$ when $d=o(\sqrt q)$.
+Han and Duan~\cite{HD1,HD2} treat wider ranges. These results
+start with an arc. In our initial matrix the dependent sets
+may involve every column. In the other direction,
+adding points to a twisted cubic is a familiar way to build
+near-MDS codes~\cite{CCMP}. Those constructions do not require
+a stability statement.
+
+Chen, Liu, Nie and Zeng~\cite[Theorem 6.1]{CLNZ} prove
+supersaturation for critically coplanar quadruples in affine
+three-space above a sufficiently large constant times $q$.
+Our question concerns an excess as small as one beyond $q+1$.
+Our statistic includes degenerate quadruples. For instance, a
+collinear triple together with any fourth point is counted by $B$.
+
+\subsection{The two projections}
+
+Projecting an arc from one of its points yields a planar arc.
+With errors, the projection may have long secants. In odd order
+we adapt the tangent method of Segre. Long secants give a denominator
+in the tangent product, as in the work of Ball and Csajb\'ok~\cite{BC}.
+In the interpolation step, related to that of Ball and Lavrauw~\cite{BL},
+we keep a large space of multiples of this quotient. The dimension
+of this space is what allows errors on the square-root scale.
+
+In even order Weiner and Sz\H{o}nyi~\cite{WS} give a planar repair
+with even intersection sizes. Even sets need not be hyperovals.
+We compare the repairs in different projections, first on the
+planes common to two pencils and then by a differential form on
+the dual space. Its denominator determines the geometry. On a
+split quadric we recover the arc condition by taking a square root
+between two differentiations.
+
+In odd order our planar lemma also gives a route to a known
+minimum for odd secants. We record the comparison after
+Corollary~\ref{cor:plane}, since the planar question has a
+different history from the higher-dimensional problem.
+
+\paragraph{Organization.}
+Section~\ref{sec:count} derives spatial stability from a weaker
+recovery statement. Section~\ref{sec:proj} prepares the projections
+and Section~\ref{sec:odd} proves recovery in odd order.
+Sections~\ref{sec:even}--\ref{sec:square}
+treat even order. Section~\ref{sec:lift} lifts recovery from dimension
+three to growing dimensions. By comparing projections with a common
+quotient we avoid iterating an error estimate $d$ times.
+Section~\ref{sec:point} counts the hyperplanes through one exterior
+point, and Section~\ref{sec:minimum} finishes the matrix problem.
+Section~\ref{sec:circles} applies spatial stability to inversive planes.
+Appendix~\ref{sec:layers} uses the resulting four-sets to count
+complete bipartite graphs in two layers of a norm graph.
+
+\section{The cost of a point outside a full arc}\label{sec:count}
+
+The main geometric work will be to prove the following statement.
+
+\begin{prop}\label{prop:recover}
+Under the hypotheses of Theorem~\ref{th:main}, some full arc
+$A$ contains $q-o(q)$ points of $D$.
+\end{prop}
+
+We first explain why a conclusion with an error as large as $o(q)$
+is enough. Throughout, $(j)_i=j(j-1)\cdots(j-i+1)$.
+
+\begin{lem}\label{lem:outside}
+For all sufficiently large $q$, given a full arc $A$ and a point $X\notin A$, let $M_A(X)$ count the
+planes through $X$ containing three points of $A$. Uniformly in $A,X$,
+\[
+ M_A(X)=q^2/6+O(q),\qquad
+ M_A(X)\ge (q^2-3q+2\nu)/6,
+\]
+where $\nu=0$ in characteristic three and $\nu=1$ otherwise.
+\end{lem}
+
+\begin{proof}
+Let $n_i$ count the planes through $X$ with $i$ arc points.
+Write $\lambda=1$ if $X$ lies on a chord through two distinct
+arc points and zero otherwise. There is at most one such chord,
+since two intersecting chords through $X$ give four coplanar points.
+Counting pairs of arc points in planes through $X$ gives
+\begin{equation}\label{eq:chord}
+                 3n_3+n_2=\binom{q+1}{2}+q\lambda.
+\end{equation}
+It suffices to show $n_2\le2q$, as $\binom{q+1}{2}-2q$
+is a multiple of three when $3\mid q$ and is congruent to two
+modulo three otherwise.
+
+For odd $q$ we may take $A$ to be the twisted cubic $C$ of~\eqref{eq:nrc} with $d=3$. A plane meeting $C$ in just
+two distinct rational points is tangent at one of them. Indeed the
+residual root of the binary cubic is rational and repeats a root.
+A fixed tangent gives at most one plane through $X$ unless it
+contains $X$, in which case at most $q$ planes through it contain
+a further point of $C$. Two distinct tangents are skew by the
+degree of a plane section. Thus $n_2\le 2q$. This argument recovers
+the needed part of the more detailed orbit counts in~\cite{BDMP}.
+
+For $q=2^b$ the classification~\cite{CG,T} allows us to take
+\begin{equation}\label{eq:model}
+    A=\{(1,u,u^e,u^{e+1}):u\in k\}\cup\{(0,0,0,1)\},
+       \qquad e=2^i,\qquad 1\le i<b,\quad \gcd(i,b)=1.
+\end{equation}
+On the smooth split quadric $S$ with equation $X_0X_3=X_1X_2$,
+this is the graph of $u\mapsto u^e$ on $\PP^1(k)$.
+Every nontangent plane cuts $S$ in the graph of a projectivity,
+by its nondegenerate bilinear equation. If this graph meets $A$
+twice, change coordinates on the first factor to send those
+arguments to $0,\infty$ and use the $e$-th powers of the same
+matrix entries on the second. The graph now has equation $y=cx$,
+with $c\ne0$. Since $\gcd(e-1,q-1)=1$, there is a third intersection.
+
+Thus $n_2$ counts only tangent planes to $S$. There are $q+1$
+tangent planes through a point outside $S$, by polarity. Through
+a point of $S$ there are $2q+1$, since the tangent section is the
+union of the two ruling lines there. Two of their contact points
+belong to $A$, one on each ruling through $X$. Each corresponding
+tangent plane meets $A$ only at its contact point. This proves
+$n_2\le2q$ in both cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} from Proposition~\ref{prop:recover}]
+Put $m=|D|$. Through each ordered pair there are at most $q+1$
+choices of a third point giving a triple that is not bad, one per
+plane through the pair. Thus
+\begin{equation}\label{eq:pencil}
+                        m(m-1)(m-q-3)\le T(D).
+\end{equation}
+It follows that $m=q+o(\sqrt q)$. Take $A$ as in
+Proposition~\ref{prop:recover} and write $G=D\cap A$.
+Initially $r+t=o(q)$. For $X\in D\setminus A$ the number of
+planes through $X$ containing three points of $G$ is
+\begin{equation}\label{eq:delete}
+       M_G(X)=q^2/6+O((r+1)q),
+\end{equation}
+since each omitted point of $A$ costs at most $q+1$ planes.
+
+Sum these numbers over $X$. Two external points share at most
+$q+1$ of the counted planes. Each distinct plane gives six ordered
+bad triples inside $G$, so the contribution inside $G$ is
+\[
+                  6\sum_X M_G(X)+O(t^2q).
+\]
+For a given $X$, each of its planes also gives $18$ ordered
+triples consisting of $X$ and two points of $G$. Only the pair
+on a possible chord through $X$ can repeat, at a cost of $O(q)$.
+Conversely there are at most $3t(q+1)q$ triples with one external
+point and $O(t^2q)$ with at least two. Combining these bounds gives
+\[
+              T(D)=4tq^2+O\bigl(t(t+r+1)q\bigr).
+\]
+Since $r+t=o(q)$, this first gives $t=o(\sqrt q)$ and then
+$r=q+1-m+t=o(\sqrt q)$. The error is now $o(q^2)$, which
+justifies rounding.
+
+If another full arc $A'$ met $D$ in more than $3q/4$ points,
+then $|A\setminus A'|\le q/4+o(q)$. Pick $X\in A'\setminus A$.
+For $P\in A$, at most $q/2$ of the planes counted by $M_A(X)$
+contain $P$ unless $PX$ contains another arc point. Indeed outside
+this exception the planes use disjoint pairs of further arc points.
+At most two choices of $P$ are exceptional. Removing $A\setminus A'$
+therefore costs at most $q^2/8+o(q^2)$ planes. Some plane remains
+by Lemma~\ref{lem:outside}, contradicting the arc property of $A'$.
+\end{proof}
+
+\section{Projecting from most of the points}\label{sec:proj}
+
+We turn to Proposition~\ref{prop:recover}. In view of
+\eqref{eq:pencil} we can choose an integer $b$ with
+\[
+      1+|m-q|+T(D)/q^2=o(b),\qquad b=o(\sqrt q).
+\]
+For instance, round up the geometric mean of the left side and
+$\sqrt q$. Call a point $P\in D$ \emph{good} if it begins at most
+$bq$ bad triples. There are $q-o(q)$ good points. Every plane
+contains $o(q)$ selected points, since a plane with $j\ge4$ of them
+gives $(j)_3\le T(D)$. This also holds for planes over $\kk$,
+since their rational points lie in a rational plane.
+
+For fixed good $P$, call $U\in D\setminus\{P\}$ exceptional at $P$
+if the line $PU$ contains a third selected point. Every ordered
+triple starting with $P,U$ is then bad. Thus
+\begin{equation}\label{eq:partners}
+ \#\{U\text{ exceptional at }P\}\le bq/(m-2)=O(b).
+\end{equation}
+In particular, even a line with many good points has only $O(b)$
+of them. This estimate will also control repeated lines when we
+pass to the dual space.
+
+Project $D\setminus\{P\}$ from $P$ to a plane. In odd order keep
+the distinct images. In even order keep the images with odd
+multiplicity. In both cases the resulting set $S_P$ has
+$q+O(b)$ points, by~\eqref{eq:partners}. If $n_j$ counts lines
+with $j$ points of $S_P$, then
+\begin{equation}\label{eq:proj}
+                  \sum_{j\ge3} j(j-1)n_j\le bq .
+\end{equation}
+Indeed, choose one representative per image. Each ordered pair of
+different points on such a line lifts to a bad triple starting at
+$P$, and the pair determines its projected line uniquely.
+
+For any planar set $S$ put $s=|S|$, $d=q+2-s$, and define the
+excess at $x\in S$ by
+\[
+ e(x)=\sum_{\ell\ni x}\bigl(|\ell\cap S|-2\bigr)_+,
+       \qquad z_+=\max(z,0).
+\]
+There are $d+e(x)$ tangents at $x$, meaning lines through $x$
+containing no other member of $S$. This follows by assigning one
+other point to each of the $q+1$ lines before adjusting for the
+tangents and the excess. By~\eqref{eq:proj}, for $S=S_P$,
+\begin{equation}\label{eq:excess}
+      \sum_{x\in S}e(x)=\sum_{j\ge3}j(j-2)n_j\le bq.
+\end{equation}
+These are the only local estimates we need in odd order.
+In even order we shall use in addition the parity of the fibres.
+
+\section{Odd order and tangent products}\label{sec:odd}
+
+\begin{lem}\label{lem:lowexcess}
+Let $q$ be odd and let $S\subset\PP^2(k)$ have parameters $s,d,e$
+as above. Suppose $H\ge2$ is an integer with $H^2=o(q)$ and
+$|d|\le H$. Let $A\subset S$ have at least $\eta q$ points for
+some fixed $\eta>0$. If
+\[
+                e(x)\le H,\qquad d+e(x)\le H\quad (x\in A),
+\]
+then a nonsingular conic over $k$ contains all but $O(H^2)$
+points of $A$.
+\end{lem}
+
+\begin{proof}
+We first find a curve of degree $O(H)$ covering almost all of $A$.
+We then interpolate afresh on its components. An identity on a
+general line will force the total degree of the relevant components
+down to two.
+
+\paragraph{Products on a pencil.}
+A form on the pencil at \(x\) is a binary form in two independent linear forms vanishing at \(x\). It is invariant under replacing \(Y\) by \(Y+tx\). Fix representatives for all points. With linear equations for the lines, set
+\[
+ F_x(Y)=\frac{\prod_{\ell\ni x,\,|\ell\cap S|=1}\ell(Y)}
+                   {\prod_{\ell\ni x,\,|\ell\cap S|\ge3}\ell(Y)^{|\ell\cap S|-2}} .
+\]
+The two degrees are \(d+e(x)\) and \(e(x)\) by counting the other points of \(S\). Call a pair of distinct points \emph{eligible} when its joining line contains no other point of \(S\). At a point of \(A\) there are at most \(2H\) ineligible partners, since \(j-1\le2(j-2)\) for \(j\ge3\).
+
+After rescaling we have, on eligible pairs in \(A\),
+\begin{equation}
+            F_x(y)=\epsilon F_y(x),\qquad \epsilon=(-1)^{d+1}.       \label{eq:sign}
+\end{equation}
+Indeed any triangle of eligible pairs supplies a coordinate frame. In the pencil at \(x\) the product of \(\ell(y)/\ell(z)\) over the lines other than \(xy,xz\) is \(-1\). Removing a factor for each other point \(v\) gives \(F_x(y)/F_x(z)=-\prod_{v\notin\{x,y,z\}}(-v_y/v_z)\), with \(v\in S\). The three cyclic identities give the sign \((-1)^{3+3(s-3)}=(-1)^s=\epsilon\), since \(q\) is odd. Therefore the ratios \(\epsilon F_x(y)/F_y(x)\) multiply to one on triangles. Scale by paths of length at most two from a fixed point. Any circuit of length at most five has a common neighbour of its vertices, hence is a sum of triangles for the ratio test. This proves consistency and~\eqref{eq:sign}.
+
+\paragraph{One interpolation matrix.}
+
+Within this planar argument \(D\) denotes a degree. Use the chart \(x_0=1\), normalizing representatives before~\eqref{eq:sign}. At most \(H+2\) points of \(A\) were lost since every line meeting \(A\) has at most this many points of \(S\). Put
+\[
+    D=4H,\quad N=D+d,\quad n=N+D+2,\quad J=n-1.
+\]
+Take \(J\) distinct anchors \(y\) from \(A\) in the chart. They need not be eligible with each other. Remove the anchors and all their ineligible partners, leaving \(A_0\). This single global loss is \(O(H^2)\). Every \(x\in A_0\) sees the anchors in \(J\) distinct directions, for otherwise \(xy\) would be a long secant.
+
+At \(X=(1,u,v)\) use the pencil coordinates \(Y_1-uY_0,Y_2-vY_0\). Introduce forms \(P_X,Q_X\) in these coordinates of degrees \(N,D\), with \(n\) unknown coefficients. Write \(F_y(X)=A_y(X)/B_y(X)\) for the scaled anchor products. The matrix \(M(X)\) imposes the equations
+\[
+             B_y(X)P_X(y)=\epsilon A_y(X)Q_X(y).
+\]
+Its entries have degree at most \(6H\) in \(u,v\). At each \(x\in A_0\) the kernel has dimension at least \(3H+1\). Indeed the vector of forms defining \(F_x\), multiplied by any binary form of degree \(D-e(x)\), solves these equations by~\eqref{eq:sign}.
+
+Work over the algebraic closure. We use this same matrix first on the affine plane and then on individual irreducible nonlinear curves. Let \(T\) be one of these varieties. If the rank over its function field exceeds \(n-H\), there is a minor \(\Delta\) of order \(n-H+1\) nonzero on \(T\), of degree at most \(66H^2\). At every \(x\in A_0\) it vanishes to order at least \(H\) in the ambient plane. The actual rank drop for this minor is at least \(2H+2\). Indeed multilinearity in columns kills every expansion term using more constant columns than the specialized rank.
+
+If the rank is at most \(n-H\), we obtain a nonzero polynomial solution modulo the ideal of \(T\), with coefficients of degree at most \(L=200H\). For a plane put \(h_T(l)=\binom{l+2}{2}\). For a curve of degree \(r\) subtract \(\binom{l-r+2}{2}\) when \(l\ge r\). This counts polynomials of degree at most \(l\) on \(T\). Since the fraction subtracted is nondecreasing in \(l\),
+\[
+      h_T(L+6H)/h_T(L)\le(206/200)^2<11/10.
+\]
+There are \(nh_T(L)\) unknowns and at most \((n-H)h_T(L+6H)\) scalar equations from a maximal independent set of rows. The former is larger since \(n\le11H\). Solving these equations solves the full system over the function field and thus on \(T\).
+
+At the generic point both forms are nonzero. In fact the anchors have distinct directions and all \(A_y,B_y\) are nonzero there, as the forbidden loci are unions of lines. One zero form would force the other to vanish on \(J>\max(N,D)\) directions. At an \(x\in A_0\cap T\) where the coefficient vector is nonzero the same reasoning applies. Cross multiplication with \(F_x\) gives a form of degree \(N+e(x)\le N+D\) zero at the \(J\) anchor directions. Hence \(P_x/Q_x=F_x\) identically on the pencil, even when the interpolated pair has common factors.
+
+Write \(G_T(X,Y)=P_X(Y)/Q_X(Y)\) in the chart, extending by homogeneity \(d\) in \(X\). It already has degree \(d\) in \(Y\) and is invariant under adding \(tX\) to \(Y\). For example, homogenize numerator and denominator in \(X\) to degrees \(210H+d\) and \(210H\), respectively. In the cross multiplication for \(G_T(X,Y)=\epsilon G_{T'}(Y,X)\) each degree is at most \(220H\). This cross product vanishes at every eligible pair of points with nonzero coefficient vectors by~\eqref{eq:sign}. Common zeros cause no difficulty, as a zero evaluated pair is itself a zero multiple of the exact pair.
+
+\paragraph{A covering of small total degree.}
+
+We claim that a plane curve of degree \(O(H)\) contains all but \(O(H^2)\) points of \(A_0\).
+
+For the high rank case factor the minor \(\Delta=\prod f_i^{a_i}\) in the plane. The components with \(a_i\ge H/2\) have total degree at most \(132H\). Put \(m_i(x)=\operatorname{mult}_x f_i\), \(w(x)=\sum_i a_i m_i(x)\). By Bézout,
+\[
+ \sum_x\left(\sum_i a_i^2m_i(x)(m_i(x)-1)
+       +2\sum_{i<j}a_i a_jm_i(x)m_j(x)\right)\le(\deg\Delta)^2.
+\]
+For the diagonal terms use a nonzero first partial derivative of each irreducible \(f_i\), which exists over a perfect field and is relatively prime to \(f_i\). At a point off the indicated components with \(w(x)\ge H\) the summand is at least \(w(x)^2-(H/2)w(x)\ge H^2/2\). This leaves \(O(H^2)\) exceptions.
+
+In the low rank case choose a nonzero coefficient of the solution. Its zero locus \(Z\) contains all zero specializations. Here and below the \emph{cross polynomial} is the difference of the two cross products. The cross polynomial for \(T=T'\) the plane cannot be identically zero. Otherwise the nonzero rational function \(G\) is invariant under both row additions by~\eqref{eq:sign} extended as an identity. Three additions take \((X,Y)\) to \((Y,-X)\). Thus \(G(X,Y)=G(Y,-X)=(-1)^d\epsilon G(X,Y)=-G(X,Y)\), impossible. Take a nonzero coefficient in \(X\) of the cross polynomial when expanded in the \(Y\)-monomials. If its zero set together with \(Z\) covers \(A_0\) we are done. Otherwise specialize at an \(x\in A_0\) off both. Every point of \(A_0\) outside \(Z\) eligible with \(x\) lies on the nonzero cross polynomial in \(Y\) at this \(x\). This proves the covering also in this case.
+
+\paragraph{Restricting to the components.}
+
+Factor the covering curve over the algebraic closure. Retain those irreducible components \(T\) of degree \(r\) containing more than \(10^4Hr\) points of \(A_0\). The cost is \(O(H^2)\) since the total degree was \(O(H)\). No line is retained. For a retained component the high rank alternative is impossible. Indeed the minor nonzero on it would have intersection number at least \(H|A_0\cap T|>66H^2 r\). The low rank solution on \(T\) specializes nontrivially except at at most \(200Hr\) points by a single nonzero coefficient and Bézout. The anchors were fixed before taking the covering, so every retained point is still eligible with all of them.
+
+For any two retained components \(T,T'\), allowing equality, we now have
+\begin{equation}
+             G_T(X,Y)=\epsilon G_{T'}(Y,X)
+                     \quad\hbox{on } T\times T'.                \label{eq:exchange}
+\end{equation}
+Indeed at each usable \(x\) on \(T\) the cross polynomial vanishes at more than \(220H\deg T'\) points of \(T'\), so vanishes on \(T'\). Then for each \(Y\) there apply Bézout on \(T\). Both rational functions are defined and nonzero generically since a nonzero pencil form vanishes only along finitely many lines, and neither component is linear.
+
+A general projective line meets all retained components in distinct smooth points. At each ordered pair of distinct intersections both functions in~\eqref{eq:exchange} are defined and nonzero. To see this, the excluded pairs lie in a finite union of proper closed subsets of the curve products, of dimension at most one. Their joining lines off the diagonal have image of dimension at most one in the dual plane. The diagonal itself corresponds to coincident points and is omitted. Its limiting tangent lines form a family of dimension at most one, as do the lines through singular points or intersections of distinct components. A general line avoids all these families. Here we choose the line over the algebraic closure.
+
+If the total retained degree were at least three, choose distinct marked points \(P,Q,R=aP+bQ\) on the line, with \(ab\ne0\), using vector representatives. Write \(G(P,Q)\) for the function belonging to the component at \(P\). Invariance and homogeneity give
+\[
+ G(P,R)=b^dG(P,Q),\quad G(Q,R)=a^dG(Q,P),\quad
+ G(R,Q)=(-a/b)^dG(R,P).
+\]
+Using~\eqref{eq:exchange} on the three pairs gives \(1=(-1)^d\epsilon=-1\). Hence there is exactly one retained component and it is a nonsingular conic. Five rational points already force its Frobenius conjugate to coincide with it.
+\end{proof}
+
+\begin{cor}\label{cor:plane}
+If $q$ is odd, $s=q+O(b)$ and $\sum e(x)=O(bq)$ with
+$1\le b=o(\sqrt q)$, a nonsingular conic $C_0$ over $k$ satisfies
+$|S\triangle C_0(k)|=O(b)$.
+\end{cor}
+\begin{proof}
+Take $H$ a sufficiently large constant times $\lceil b\rceil$.
+By averaging, Lemma~\ref{lem:lowexcess} gives a conic containing
+at least $4q/5$ points of $S$. Each point $u$ outside it lies on
+at most two tangents by duality in odd order. Hence at most
+$(q+3)/2$ lines through $u$ meet $C_0(k)$. At least
+$|S\cap C_0|-(q+3)/2$ of those lines contain two points of
+$S\cap C_0$. For $u\in S$ each contributes one unit of excess at
+each of the two points. If several exterior points lie on the same
+line, each adds its own unit. Thus $|S\setminus C_0|=O(b)$,
+and the size of $S$ gives the other half of the assertion.
+\end{proof}
+
+\paragraph{Comparison with the odd-secant problem.}
+For odd $q$, let $f(s)$ be the least number of lines meeting
+an $s$-point set of $\PG(2,q)$ in an odd number of points.
+Ball and Csajb\'ok~\cite[Theorem~1]{BC} proved $f(q+2)\ge2q-O(1)$.
+An independent public archive by Alswek123~\cite{AS1} gives
+$f(q+2)=2q-2$ for every odd $q$, as conjectured by Balister,
+Bollob\'as, F\"uredi and Thompson~\cite[Conjecture~11]{BBFT}.
+The companion manuscript~\cite[Theorem~1 and Corollary~5]{AS2}
+gives the minimum and the equality cases for $a\ge1$,
+$q\ge34a^2+52a+21$, as well as the three-row consequence.
+See also~\cite{AS3} for conic recovery from few odd secants.
+For clarity we give the short deduction of the known formula
+\[
+                   f(q+1+a)=q+1+a(q-a-2)
+\]
+from our excess bound in the asymptotic regime.
+Take $1\le a=o(\sqrt q)$ and $q$ sufficiently large. A nonsingular conic
+has $q+1$ odd secants, its tangents. Insert $a$ points one by one,
+each the intersection of two tangents. Choose them so that no
+three inserted points are collinear and no join of two is tangent.
+This is possible because there are $\binom{q+1}{2}$ external
+points, and the previously used tangents and joins cover
+$O(a^2q)=o(q^2)$ points. On inserting the $(j+1)$st point,
+exactly $j+2$ lines through it were odd, its two tangents and
+the joins to the $j$ earlier points. Thus the final number is
+\[
+             q+1+\sum_{j=0}^{a-1}\bigl(q+1-2(j+2)\bigr)
+                      =q+1+a(q-a-2).
+\]
+
+Conversely let $S$ minimize the number of odd secants.
+Its tangents are among those odd secants. Since their number is
+$s(q+2-s)+\sum e(x)$, we obtain $\sum e(x)=O(aq)$.
+Corollary~\ref{cor:plane} gives a conic $C_0$ with
+$w=|S\triangle C_0(k)|=O(a)$. We have $w\ge a$.
+Toggle these $w$ points in any order, starting with the conic.
+Before the $(j+1)$st toggle at most $j+2$ lines through the point
+can be odd, since each must be an original tangent or contain an
+earlier toggle. Hence there are at least $q+1+w(q-w-2)$ odd secants.
+This is increasing up to $w=O(a)$, which proves the result.
+For such large $q$, equality requires $w=a$ and equality at each step. Thus the
+minimizers are exactly the extensions described above.
+
+
+For comparison, the same argument for sufficiently large $q$ handles three rows in
+Theorem~\ref{th:one}. For odd $q$, if $S$ has $q+2$ distinct
+points, its number of tangents is $\sum e(x)$.
+A line containing $j\ge3$ points contributes
+$j(j-2)+{\bf1}_{j\text{ odd}}\le4\binom j3$
+to the count of tangents plus the remaining odd secants, with
+the tangent term assigned via the excess. Hence there are at
+least $(q-1)/2=H_2(q)$ collinear triples. A zero or proportional
+pair of columns gives at least $q$ dependent triples. For even $q$
+the construction with $\lambda=0$ has no dependent triple, as
+two distinct elements cannot sum to zero. We keep the restriction
+$d\ge3$ in the main statements so that neither the stability theorem
+nor the formula for several added columns involves planar hyperovals.
+
+\begin{proof}[Proof of Proposition~\ref{prop:recover} for odd $q$]
+By~\eqref{eq:excess} and Corollary~\ref{cor:plane}, the cone $K_P$
+from a good point $P$ over the conic of its projection contains
+all but $O(b)$ points of $D$, including the possible loss from
+repeated images in~\eqref{eq:partners}. There are $q-o(q)$ choices
+of $P$. Since each cone misses only $O(b)$ of them, some two
+distinct good points $P,U$ satisfy $U\in K_P$ and $P\in K_U$.
+
+The cones are distinct irreducible quadrics, each with its own
+vertex. Their intersection has pure degree four and contains the
+generator $PU$. The remaining degree is at most three. A planar
+component contains only $o(q)$ selected points. Since the
+intersection contains $q-o(q)$ of them, there must be a nonplanar
+integral cubic over $\kk$. It is defined over $k$ by uniqueness.
+
+Such a cubic is a twisted cubic. Indeed, projection from a smooth
+point over $\kk$ gives a map of degree two in the hyperplane
+bundle after removing the base point. Its image is nonlinear, so
+it is birational onto a conic. On the normalization $\PP^1$ the
+four independent coordinate sections give the complete series of
+degree three, hence an embedding. The curve is smooth of genus
+zero with a rational point, so it is a twisted cubic also over $k$.
+Its rational points give the required full arc.
+\end{proof}
+
+\section{Even order and compatible corrections}\label{sec:even}
+
+For the rest of the proof of Proposition~\ref{prop:recover}
+let $q$ be even. A planar set is \emph{even} if every line meets it
+in an even number of points. For $S_P$ the number of lines meeting
+it oddly is $O(bq)=o(q^{3/2})$. Indeed the number of tangents is
+$sd+\sum e(x)$, and~\eqref{eq:proj} bounds the contribution from
+the longer lines. By Weiner and Sz\H{o}nyi~\cite[Theorem 1.1]{WS},
+we can change membership at $O(b)$ points to obtain an even set.
+Their theorem for even $q>16$ applies to a number $\delta$ of odd
+secants below
+$(\lfloor\sqrt q\rfloor+1)(q+1-\lfloor\sqrt q\rfloor)$
+and gives distance $\lceil\delta/(q+1)\rceil$.
+
+The corrected set has size $q+O(b)$ and meets every line in
+$O(b)$ points. Indeed, from a point of the set on that line the
+other $q$ lines each need another point. Restoring the changes
+and all fibre multiplicities by~\eqref{eq:partners}, we obtain
+\begin{equation}\label{eq:occupancy}
+       |D\cap B|=O(b)\qquad\text{for every plane $B$ through
+       a good point}.
+\end{equation}
+
+Each change specifies a line through $P$ in three-space. Let
+$\lin_P$ be this list of lines without repetitions.
+The parity convention for the fibres gives
+\begin{equation}\label{eq:parity}
+           |D\cap B|\equiv 1+\#\{l\in\lin_P:l\subset B\}
+                  \pmod 2\qquad (P\in B).
+\end{equation}
+Choose an integer $h=O(b)$, $h\ge b$, bounding the sizes of
+all lists, the number in~\eqref{eq:partners} and the occupancies
+in~\eqref{eq:occupancy}. In particular $h^2=o(q)$.
+
+\subsection{An identity on pairs of pencils}
+
+A point $P$ gives a plane $H_P$ in the dual space, consisting of
+the planes through $P$. Lines of $\lin_P$ become lines of $H_P$.
+Let $D_P$ be the product of their linear equations on $H_P$, with
+the empty product taken to be one. Henceforth homogeneous
+polynomials and differentials on projective subspaces are written
+on their vector cones, with restriction of differentials meaning
+pullback. In particular $\diff D_P$ is the ordinary formal
+differential in three linear coordinates on the vector cone of $H_P$.
+
+The corrected planar sets have even size, by summing their
+intersections over the lines through a point. Thus every
+$\deg D_P$ has parity $\chi=m-1\bmod 2$. For distinct good $P,U$
+put $M_{PU}=H_P\cap H_U$. Call the pair admissible if neither
+product vanishes identically on $M_{PU}$ and the line $PU$ has no
+third selected point. There are $O(hq)$ inadmissible pairs, using
+\eqref{eq:partners} and counting each list entry with at most one
+further point when the line has just two selected points.
+
+For every admissible pair,
+\begin{equation}\label{eq:common}
+       \left.\frac{\diff D_P}{D_P}\right|_{M_{PU}}
+               =\left.\frac{\diff D_U}{D_U}\right|_{M_{PU}} .
+\end{equation}
+All linear factors on this line have rational zeros.
+At each zero their multiplicities on the two sides agree modulo
+two by~\eqref{eq:parity}. The quotient of the two binary forms
+is therefore a constant times a square. Its differential vanishes.
+
+\subsection{A single differential form}
+
+We will impose identities on a small sample of planes. For a
+good point $P$, call a list of other good points \emph{usable}
+if each forms an admissible pair with $P$ and the corresponding
+lines $M_{PU}$ in $H_P$ are distinct, with no three concurrent.
+
+\begin{lem}\label{lem:sample}
+Put $L=100h$, $s=\lceil 11L/10\rceil$. There are distinct good
+points $P_1,\dots,P_s$ with the following properties.
+Let $r_i$ be the largest size, capped at $L-1$, of a sublist of
+$P_1,\dots,P_{i-1}$ usable at $P_i$. Then
+\[
+              \sum_i\bigl(\min(i-1,L-1)-r_i\bigr)=o(L^2).
+\]
+For all but $o(q)$ good points outside the sample, some sublist
+of size $s-o(L)$ is usable at that point.
+\end{lem}
+\begin{proof}
+Choose the ordered list uniformly without replacement from the
+$g=q-o(q)$ good points. Fix a good $P$ and condition either
+on $P=P_i$ or on $P$ being outside the sample. In the first case
+inspect the preceding points only, and in the second inspect all
+sampled points. Delete each inadmissible partner of $P$, then
+delete one endpoint of every surviving pair $U,V$ for which
+$(P,U,V)$ is bad. The remaining lines are distinct by
+admissibility. Three concurrent lines would give a plane
+containing $P$ and the three partners, which the deletions forbid.
+
+Write $u(P)$ for the number of inadmissible good partners. The
+expected number deleted in either case is at most
+\[
+  \frac{s u(P)}{g-1}+
+  \frac{s(s-1)bq}{(g-1)(g-2)} .
+\]
+Indeed at most $bq$ ordered pairs form a bad triple starting at $P$.
+Since $\sum_Pu(P)=O(hq)$, the bound averaged over $P$ is
+$O(Lh/q+L^2h/q)=o(L)$. The expected total loss inside the sample
+is $o(L^2)$, and the expected total outside it is $o(qL)$.
+By Markov's inequality both totals are at most three times their
+expectations for some sample. Capping cannot increase the first
+loss. If the second total is $\eta qL$, at most $\sqrt\eta\,q$
+outside points lose more than $\sqrt\eta\,L$ entries, with the
+zero case immediate.
+\end{proof}
+
+\begin{lem}\label{lem:glue}
+There is a homogeneous polynomial $G\ne0$ of degree at most $L=100h$
+and a differential form $\omega=\sum_{i=0}^3 A_i\diff X_i$ on the
+dual vector space with coefficients of degree $\deg G-1$, all over
+$k$, such that $G,A_0,\ldots,A_3$ have no common nonconstant
+factor. For $q-o(q)$ good points there are nonzero forms $B_P$ with
+\begin{equation}\label{eq:restriction}
+       G|_{H_P}=D_P B_P,\qquad
+       \omega|_{H_P}=B_P\,\diff D_P .
+\end{equation}
+Here zero coefficients are allowed also when $G$ is constant.
+\end{lem}
+
+\begin{proof}
+We impose the identity on a sample of planes, exploiting the
+overlap~\eqref{eq:common}. The sample must contain more planes
+than the degree of a typical equation, so that the other planes
+are forced. Simply adding the cost of each plane would already
+exhaust the available coefficients before that point.
+
+Initially take $\deg G=L$, with the constraint
+\[
+                       \sum_{i=0}^3 X_i A_i=\chi G .
+\]
+The dimension is $4\binom{L+2}{3}=(2/3+o(1))L^3$, since the
+left hand map onto degree $L$ forms is surjective even when
+$\chi=0$.
+On $H_P$ impose
+\begin{equation}
+               R_P=D_P \omega|_{H_P}-G|_{H_P}\,\diff D_P=0.                \label{eq:impose}
+\end{equation}
+The coefficients have degree \(t=L+\deg D_P-1\le L+h-1\) and radial contraction is zero. Thus the two affine tangential coefficients determine the form. A plane costs at most \(2\binom{L+h+1}{2}\) equations. Ranks may be computed over \(\kk\).
+
+Whenever~\eqref{eq:impose} holds at \(U\) and \(P,U\) form an admissible pair, \(R_P\) already pulls back to zero on \(M_{PU}\), by~\eqref{eq:common}. Take any \(r\le L-1\) of these lines with no three concurrent in \(H_P\). Restricting radial-zero forms of degree \(t\) to these lines has rank at least \(r(L-1)\). Choose an affine chart with all pair intersections finite. Arbitrary affine differentials of coefficient degree at most \(L-2\) homogenize to such forms by choosing the remaining coefficient to make contraction zero. We may prescribe the tangential polynomial of degree at most \(L-2\) independently on each line. At an intersection the two tangents determine a covector. On each line prescribe both coefficients by interpolating its transverse component at the at most \(r-1\) intersections. The resulting coefficients agree at crossings and extend to the plane. Indeed add lines one at a time, correcting each coefficient by a multiple of the product of earlier line equations. Their restrictions divide the discrepancy on the next line as their zeros are distinct. The restriction map thus has the stated rank on the ambient space of radial-zero forms. The possible $R_P$ after imposing the earlier planes lie in its kernel. This reduces the upper bound on their dimension by $r(L-1)$ without any surjectivity assumption on the map from $(G,\omega)$ to $R_P$.
+
+Impose~\eqref{eq:impose} in the order given by Lemma~\ref{lem:sample},
+using $r_i$ earlier lines at step $i$.
+
+The codimension of the chosen equations is at most
+\[
+   s\,2\binom{L+h+1}{2}-(L-1)\sum_i r_i
+       \le (1.1(1.01)^2-0.6+o(1))L^3<(2/3+o(1))L^3 .
+\]
+There is a nonzero solution over \(k\), since the system is defined over that field. Moreover~\eqref{eq:impose} holds on the \(q-o(q)\) further planes above. In fact on each usable line in such a plane the tangential restriction of \(R_P\) is zero. At intersections both affine coefficients vanish. Each line has more than \(t\) distinct intersections, so both coefficients vanish along all lines, of which there are more than \(t\). Thus \(R_P=0\).
+
+We cannot have \(G=0\). Otherwise \(\omega\) pulls back to zero on all these planes. On each intersection both plane restrictions force the ambient covector itself to vanish since two distinct three-dimensional subspaces span the ambient vector space. For a fixed plane there are more than \(L\) distinct intersection lines by~\eqref{eq:partners}. Thus every coefficient vanishes first on all these planes and then identically.
+
+Cancel all common factors, discarding at most $L$ planes on which
+the original denominator vanished identically. Cancellation over
+$k$ suffices since any common geometric factor would give its
+whole Frobenius orbit. Every factor of the squarefree product
+$D_P$ fails to divide some coefficient of $\diff D_P$.
+Thus~\eqref{eq:impose} forces $D_P\mid G|_{H_P}$ and
+\eqref{eq:restriction} follows.
+\end{proof}
+
+\section{Which surfaces can occur?}\label{sec:factors}
+
+Write $E$ for the $q-o(q)$ points retained in
+Lemma~\ref{lem:glue}. In this section all plane restrictions
+are indexed by $P\in E$. Our aim is to show that every nonlinear
+component of the denominator is a split quadric. Three difficulties
+arise. A factor could disappear on restriction by cancellation
+with the numerator. Its degree could grow with $q$. Finally, a
+line of the dual space could occur in many different lists.
+We deal with these in turn.
+
+\subsection{Recovering a factor from the restrictions}
+
+Let $F$ be a geometrically irreducible factor of $G$ of degree
+$d\ge2$, initially over $\kk$. We use the same letter for its
+zero set. Take a coefficient $J$ of $\omega$ not divisible by $F$.
+Write $F_P,J_P$ for restrictions to $H_P$. Let $C_P$ be the
+product of the distinct linear factors of $D_P$ dividing $F_P$
+and put $c_P=\deg C_P$. We will show that
+\begin{equation}\label{eq:visible}
+                       \sum_{P\in E}c_P\ge(1/2-o(1))qd .
+\end{equation}
+This counts occurrences in lists, including repetitions between
+different lists.
+
+Write $F_P=C_P E_P$. Since $F_P$ divides $D_P B_P$ and
+$D_P/C_P$ is coprime to $F_P$, we have $E_P\mid B_P$.
+Separate the common curve factors of the plane restrictions of
+$F$ and $J$. Put
+\[
+ g_P=\gcd(F_P,J_P),\qquad a_P=\deg g_P,\qquad
+ F'_P=F_P/g_P,\qquad J'_P=J_P/g_P.
+\]
+If $J_P=0$, take $g_P=F_P$, $F'_P=1$ and $J'_P=0$.
+The important point is that we divide \emph{both} restrictions
+before using the plane intersection theorem.
+The total degree removed satisfies
+\begin{equation}\label{eq:gcdcost}
+ \sum_{P\in E}a_P
+ = \sum_{P\in E}\deg\gcd(F_P,J_P)=O(hdL)=o(qd).
+\end{equation}
+Indeed a common curve of the plane restrictions is a component
+of $F=J=0$ in space. At its generic point the local ring of
+that complete intersection has finite length equal to the
+component multiplicity. Taking the further quotient by the equation
+of $H_P$ can only decrease this length. In the plane, the local
+ring of the ambient plane at that generic point is a discrete
+valuation ring, so the resulting length is the smaller of the two
+orders. This bounds the multiplicity in the plane gcd, even at a
+tangency. A nonlinear curve is in at most one plane. A line is in
+$O(h)$ planes of the family, by~\eqref{eq:partners} on the dual
+line of indexing points. Now apply B\'ezout in space.
+
+Fix $P$ and sum over $U\ne P$ in $E$. Discard the pairs with
+$M=M_{PU}\subset F$. There are at most $d$ such distinct lines
+on $H_P$ and at most $d+h=O(h)$ such $U$ by~\eqref{eq:partners}.
+For every other pair the nonzero binary forms $E_P|_M,E_U|_M$
+divide $F|_M$, so their gcd has degree at least
+\begin{equation}\label{eq:gcdlower}
+                   d-c_P-c_U.
+\end{equation}
+This gcd divides $J|_M$. In fact, by~\eqref{eq:restriction},
+it divides the restriction to $M$ of the coefficient of $\omega$
+in every constant direction of the three-dimensional subspace $H_P$, and
+likewise for $H_U$. Together the two vector spaces span the ambient
+space. This use of the ambient coefficients is essential, since a
+pullback to $M$ alone would lose the transverse directions.
+
+Since $F|_M$ is nonzero, the degree of this gcd is at most
+\[
+ \deg\gcd(F|_M,J|_M)
+       =a_P+\deg\gcd(F'_P|_M,J'_P|_M).
+\]
+In the last gcd the order at a point is at most the intersection
+multiplicity of $F'_P,J'_P$ there, by the same length argument,
+now taking a quotient by $M$. This is vacuous if $F'_P=1$.
+Otherwise the two plane forms are coprime. Any point
+of $H_P$ belongs to at most $h$ of the planes of the family.
+For a rational point use~\eqref{eq:occupancy}. For a geometric
+point the rational indices are in a proper rational linear
+subspace through $P$, so the same estimate holds.
+By B\'ezout in $H_P$, the sum of the common orders over all $U$
+is at most $|E|a_P+hdL$. This bound includes repeated intersection lines.
+
+Summing~\eqref{eq:gcdlower} over the ordered pairs, the omitted
+pairs cost $O(qhd)$ in the leading term. By~\eqref{eq:gcdcost}
+we obtain
+\[
+       (1-o(1))q^2d\le 2|E|\sum_P c_P + o(q^2d),
+\]
+which proves~\eqref{eq:visible}. Each line counted belongs to at
+most $O(h)$ planes. Hence $F$ contains $\gg qd/h$ distinct rational
+lines. This exceeds $d^2$ since $dh=o(q)$. If the Frobenius
+conjugate were different, their intersection would have degree
+$d^2$, so $F$ is defined over $k$.
+
+\subsection{A degree bound allowing repeated lines}
+
+For each $P$, let $Z_P$ be the union of the rational points of
+the $c_P$ lines. Then
+\[
+       \sum_P |Z_P|\gg dq^2,\qquad
+       \sum_{P,U}|Z_P\cap Z_U|\ll hq^2.
+\]
+For the first inequality use~\eqref{eq:visible} and
+$|Z_P|\ge c_P(q+1)-\binom{c_P}{2}$. For the second, the
+diagonal costs $O(dq^2)$ and off the diagonal there are at most
+$d$ common points unless $M_{PU}\subset F$. These exceptions
+cost $q+1$ each for $O(h)$ choices of $U$ per $P$.
+
+By Cauchy--Schwarz,
+\[
+             |F(k)|\gg d^2q^2/h .
+\]
+We use the following uniform estimate, including for singular
+surfaces,
+\begin{equation}\label{eq:points}
+       \bigl||F(k)|-q^2-1\bigr|
+           \le(d^2+d)q^{3/2}+(d^3+d^2+d)q .
+\end{equation}
+Here is the precise input for~\eqref{eq:points}. For a projective
+zero locus of $r$ homogeneous equations of degrees at most $d$
+in $\PP^n$ over an algebraically closed field, of dimension
+$m=n-r\ge1$, Wan and Zhang~\cite[Proposition~4.3.1]{WZ}
+give the Betti numbers of projective space in degrees below $m$
+and the bounds
+\[
+       b_{m+j}\le \binom{n-1-j}{r-1}
+                        \sum_{i=r}^{n-j}d^i
+                \qquad (0\le j\le m).
+\]
+The coefficients are $\mathbb Q_\ell$ for a prime $\ell$ invertible
+in the field. Smoothness is not required. Apply this over $\kk$
+to the single equation of $F$ in $\PP^3$. Thus $m=2$, $b_1=0$
+and the cases $j=0,1$ give $b_2\le d^3+d^2+d$ and $b_3\le d^2+d$.
+Geometric integrality gives one top class and
+one constant class. The trace formula and Deligne's weight bound
+\cite{D} give~\eqref{eq:points}. The ratio of its error to
+$d^2q^2/h$ is $O(h/\sqrt q+dh/q)=o(1)$. Consequently
+\begin{equation}\label{eq:degree}
+                              d^2=O(h).
+\end{equation}
+
+\subsection{Forcing a ruling}
+
+An occurrence is a pair $(P,l)$ counted by~\eqref{eq:visible},
+where $l$ is a dual line on $F$ from the list at $P$. Let $r_l$
+be the number of its occurrences. For each $P$,
+\[
+              \sum_{l:(P,l)\ {\rm occurs}} r_l=O(h).
+\]
+Indeed at most $d$ lines contribute, a further index $U$ on each
+line must have $l=M_{PU}$, and repetitions beyond two indices
+are covered by~\eqref{eq:partners}. For a sufficiently large
+absolute constant $K$, at least a constant times $qd$ occurrences
+satisfy $r_l\le Kh/d$. Retain these as starting choices, except
+for lines also on another geometric component of $G$. The latter
+exclusion costs $O(dLh)=o(qd)$ occurrences by B\'ezout.
+
+For each starting choice $(P,l)$, all but $o(q)$ indices $U$
+give an occurrence $(U,l')$ with $l'\ne l$ meeting $l$.
+Discard $H_U$ containing $l$. Also discard those meeting $l$
+on another component of $G$ or on another line of the list at
+$P$. There are at most $L+h$ points to avoid and at most $h$
+indices through each, hence $o(q)$ exclusions. At the remaining
+intersection point exactly one line of the list at $P$ passes
+through it. By~\eqref{eq:parity} at least one line of the list
+at $U$ also passes through it. By~\eqref{eq:restriction} that line
+lies on $G$, hence on $F$ by the exclusions. Choose one such line
+per $U$.
+
+Among the resulting neighbours of a starting choice, there are
+$\gg q^3$ triples of pairwise skew lines, counted with their
+chosen indices. Indeed two meeting neighbours either meet $l$
+at the same point or lie in a plane with $l$. Once one neighbour
+is fixed, the exceptions cost at most $h$ indices through a point
+and $O(dh)$ indices for the at most $d$ lines of $F$ in the
+specified plane. Both are $o(q)$.
+
+There are at most $O(qd)$ occurrences in total. Averaging triples
+of neighbours over the $\gg qd$ starting choices, some three skew
+lines have $\gg q/d^2$ common transversals counted with their
+starting indices. Each transversal occurs at most $Kh/d$ times
+among the starting choices. Thus we have
+\[
+                      \gg q/(hd)
+\]
+distinct transversals, more than $2d$ by~\eqref{eq:degree}.
+Three skew rational lines determine a smooth split quadric and
+all their common transversals lie on it. For example in vector
+coordinates the three lines can be written as $(v,0),(0,v),(v,v)$
+for two-vectors $v$. The transversals join $(v,0)$ to $(0,v)$
+and lie on the determinant quadric. B\'ezout forces $F$ to be
+this quadric.
+
+Fixing just one starting choice shows that $q-o(q)$ planes $H_U$
+contain a listed line of $F$. Each such plane is tangent to $F$.
+By duality its index $U$ lies on the dual smooth split quadric
+$S$, and the primal line corresponding to the listed line is a
+ruling of $S$ through $U$. This follows also by taking the
+annihilator of a ruling in the determinant model.
+
+\subsection{Two distinct quadrics}
+
+If two different nonlinear components occur, we have two distinct
+split quadrics in the original space whose intersection contains
+$q-o(q)$ selected points. The intersection is pure of degree four.
+As in odd order, planar components contain only $o(q)$ selected
+points. A nonplanar cubic would already give the conclusion of
+Proposition~\ref{prop:recover}. The only other possibility is a
+geometrically integral quartic $C_1$. Indeed it occurs with
+multiplicity one and the complete intersection has no embedded
+components.
+
+The arithmetic genus of a complete intersection of two quadrics
+in $\PP^3$ is one, so by the Hasse--Weil bound on its normalization
+we have $|C_1(k)|\le q+O(\sqrt q)$. The genus drop bounds the
+number of singularities by one. No three of its points are
+collinear, since a line through them would lie on both quadrics.
+Take an ordered triple from the $q-o(q)$ selected points of $C_1$.
+Its plane cuts out a residual rational point. All but $o(q^3)$
+triples have a fourth distinct selected point this way. Indeed
+the $o(q)$ omitted rational points and the possible singular point
+each lie on $q^2+q+1$ planes with at most four curve points per
+plane. At each marked smooth point only $q+1$ planes contain
+its tangent line. This would give $T(D)\ge(1-o(1))q^3$,
+a contradiction.
+
+Thus it remains to consider a denominator with at most one
+nonlinear geometric component.
+
+\section{Making one correction in space}\label{sec:correct}
+
+Let $V$ be the set of points dual to the linear factors of $G$
+over $\kk$, so $|V|\le L$ and $V$ is Frobenius invariant.
+We call its members marks. When present, let $S$ be the split
+quadric dual to the nonlinear component. Discard from $E$ its
+members in $V$ and, if $S$ is present, the points outside $S$ and
+those on any ruling containing a mark. Each mark on $S$ lies on
+only two rulings, and a line with an index contains $O(h)$ of
+them. Thus $q-o(q)$ indices remain. We keep the notation $E$.
+For each $P\in E$, \eqref{eq:restriction} shows that every
+line in $\lin_P$ is either a ruling through $P$ or a line
+through $P$ containing at least one mark. These alternatives
+are disjoint by our exclusions.
+
+\subsection{Several marks on one line}
+
+We claim there is a single $W\subset V(k)$ such that each rational
+line $l$ through $P\in E$ containing a mark satisfies
+\begin{equation}\label{eq:mark}
+                    {\bf1}_{l\in\lin_P}\equiv |W\cap l|\pmod2.
+\end{equation}
+Discarding all points on joins of pairs of marks at once could
+cost $O(L^2 h)$ indices, too many here.
+
+Fix just one rational mark $v$. For the moment use only those
+indices $P$ such that $Pv$ contains no other mark. This costs
+$O(Lh)$ indices for this $v$. For two such indices $P,U$,
+consider the plane $B=\langle P,v,U\rangle$. For fixed $P$ we
+exclude $U\in Pv$, the planes containing another mark, and the
+tangent planes to $S$ when it is present. There are at most
+$L$ planes of the second kind since each additional mark
+determines a plane with $Pv$. A geometric plane in this count
+has at most $h$ rational indices, since these lie in a rational plane through $P$ and~\eqref{eq:occupancy} applies.
+
+There are at most two tangent planes through $Pv$, since each
+would contain a ruling through $P$ and $Pv$ is not a ruling.
+For all but $O(Lh)=o(q)$ indices $U$, the only possible
+correction lines in $B$ at its two indices are $Pv$ and $Uv$.
+By~\eqref{eq:parity} they have the same membership. Any two
+choices of $P$ have a common comparison point $U$. Thus one bit
+is determined for each $v$ and we put $v$ in $W$ when this bit
+is one.
+
+Now let $P\in E$ be arbitrary and let $l$ be any rational line
+through $P$ with at least one mark. Choose $U\in E\setminus l$
+so that the plane spanned by $l,U$ contains no further mark and
+is nontangent if $S$ is present. As before, the exclusions cost
+$O(Lh)$ choices. The joins to $U$ of the marks on $l$ are all
+distinct and each contains only one mark. A nonrational mark
+does not give a rational join, since its Frobenius conjugate is
+also on $l$. Comparing at $P,U$ now proves~\eqref{eq:mark}.
+
+Set $Z=D\triangle W$. Then $|Z|=q+O(h)$, $E\subset Z$, and for
+each $P\in E$ the only possible corrections to the odd parity
+of $|Z\cap B|$ for planes $B$ through $P$ are rulings through $P$.
+Indeed all marks of $W$ in $B$ are counted once along the lines
+of $B$ through $P$, and $P\notin W$.
+
+\subsection{Why a quadric is necessary}
+
+Suppose first that there is no $S$. Then all planes through any
+$P\in E$ meet $Z$ oddly. In particular $|Z|$ is odd, by summing
+over the $q+1$ planes through a fixed line containing $P$.
+Choose rational vector representatives and write
+\[
+        L_x(Y)=x\cdot Y,\qquad
+        f(Y)=\sum_{x\in Z}L_x(Y)^{q-1}.
+\]
+
+On rational vectors this is the parity of the points outside
+the corresponding plane. On every $H_P$ for $P\in E$ it
+vanishes identically, since it vanishes on all rational vectors
+there and its degree is less than $q$.
+
+If $f\ne0$, the $|E|$ distinct linear factors force $|E|\le q-1$. Write $f=R\prod_{P\in E} L_P$.
+Every mixed second derivative of $f$ vanishes, since
+$(q-1)(q-2)=0$ in $k$. Fix $P$ and take $U\in E$ with $PU$
+containing no third selected point. On $L_P=L_U=0$, the derivative
+in coordinates $i,j$ therefore gives
+\[
+       (P_iU_j+P_jU_i)\,R
+             \prod_{X\in E\setminus\{P,U\}}L_X=0 .
+\]
+Some minor is nonzero and none of the displayed linear factors
+vanishes identically there. Thus $R$ vanishes along $M_{PU}$.
+By~\eqref{eq:partners} we have $q-o(q)$ distinct such lines in
+$H_P$, whereas $\deg R=q-1-|E|=o(q)$. Hence $L_P\mid R$ for
+each $P$, impossible by degree. It follows that $f=0$ and so every
+rational plane in space meets $Z$ oddly.
+
+In fact, many planes avoid $Z$. Put $e=|E|$. There are only
+$O(qh^2)=o(q^2)$ collinear triples in $E$, by~\eqref{eq:partners}.
+Each such triple lies in $q+1$ planes instead of one.
+Inclusion--exclusion through triples therefore gives at least
+\[
+ q^3+q^2+q+1-e(q^2+q+1)+\binom e2(q+1)-\binom e3-o(q^3)
+            =(1/3+o(1))q^3
+\]
+planes disjoint from $E$. The $o(q)$ points of $Z\setminus E$
+cover only $o(q^3)$ planes. This contradiction proves that $S$
+is present.
+
+\subsection{The two rulings}
+
+Identify $S(k)$ with $\PP^1(k)\times\PP^1(k)$.
+Let $a_P,b_P$ indicate whether the two rulings at $P$ are in
+$\lin_P$, in a fixed order of the families. For $P,U$ sharing
+neither ruling, one tangent plane contains the first ruling at
+$P$ and the second at $U$. Another contains the other two.
+Comparing the parity of $Z$ at the two points yields
+\[
+                          a_P=b_U,\qquad b_P=a_U.
+\]
+Any two points of $E$ have a common comparison point since the
+four excluded lines contain $O(h)$ indices. All bits therefore
+coincide. They are one, since we have proved that $q-o(q)$ indices
+carry a ruling from the nonlinear component. We have proved
+\begin{equation}\label{eq:ruling}
+ |Z\cap B|\equiv1+\#\{\text{rulings through }P
+                          \text{ contained in }B\}\pmod2
+        \quad(P\in E,\ P\in B).
+\end{equation}
+
+\subsection{No point lies off the quadric}
+
+Two members of $E$ cannot share a ruling. The tangent plane at
+one of them would have to meet $Z$ both oddly and evenly.
+Thus $E$ is a matching on row and column sets $I,J$, say with
+bijection $\sigma:I\to J$. Write $g=|E|=q-o(q)$ and $N=q+1$.
+Let $M$ be the zero--one matrix of $Z\cap S$ and let $r_i,c_j$
+be its row and column sums modulo two. Every row and column has
+$o(q)$ entries equal to one, since $|Z\setminus E|=o(q)$.
+
+Each of the $u=|Z\setminus S|=o(q)$ points outside $S$ gives a
+permutation matrix. Its $(i,j)$ entry is one if the tangent plane
+at $(i,j)$ contains that point. Indeed, in the determinant model
+this condition is a nondegenerate bilinear equation in the two
+coordinates of the contact point. It gives a projectivity, and
+distinct exterior points give distinct projectivities.
+
+Let $K$ be the sum of these matrices over $\F_2$. The tangent
+plane at $(i,j)$ meets $Z$ with parity $r_i+c_j+M_{ij}+K_{ij}$.
+For $i\in I$, it contains the good point $(i,\sigma(i))$,
+so~\eqref{eq:ruling} gives
+\begin{equation}\label{eq:matrix}
+           M_{ij}+K_{ij}=r_i+c_j+{\bf1}_{j=\sigma(i)}
+                    \qquad(i\in I,\ \text{all }j).
+\end{equation}
+There is a symmetric equation for $j\in J$. The left side has
+$o(q)$ nonzeros in every row and column. Hence the $r_i$ on $I$
+are identical, since two different values would give complementary
+vectors $(r_i+c_j)_{j\in J}$, each of weight $o(q)$.
+Similarly the $c_j$ on $J$ are constant with the same value.
+Thus on $I\times J$ the matrix $K$ differs from $M$ precisely at
+the $g$ matched ones. Its weight there is $o(q)$.
+
+On the other hand, every projectivity matrix has at least $2g-N$
+ones in this rectangle and two distinct projectivities agree at
+most twice. Passing to parity loses at most twice the number of
+pair collisions, even for multiple coincidences. Thus the weight
+there is at least
+\[
+                    u(2g-N)-4\binom u2 = u(q-o(q)).
+\]
+Hence $u=0$ and $Z\subset S$. Now \eqref{eq:matrix} shows that
+every column parity is the common value on $I$, since a different
+one would give $g$ ones in a column indexed outside $J$. The symmetric
+equation does the same for the rows. Each matched row and column
+therefore contains just its matched point, by~\eqref{eq:matrix}.
+In particular all row and column sums are odd and $|Z|$ is odd.
+
+\section{Differentiating a square root}\label{sec:square}
+
+It remains to show that the corrected set $Z$ is itself a full arc.
+Here $E$ consists of $q-o(q)$ indices satisfying~\eqref{eq:ruling}
+and $j=|Z|-|E|=o(q)$. Write $g=|E|$.
+In this section a good point means a point of $E$.
+An odd number of points on each ruling would by itself give no
+control on four points of $Z$ lying in a nontangent plane.
+Here is the idea. The parity condition is a polynomial identity on a plane of the dual space. Its derivative in the missing direction is a square. Taking the square root makes a derivative available that would otherwise vanish. Four coplanar good points would force a square-root function to agree with an affine function at three distinct arguments.
+
+For each $R$ choose a rational representative and write $L_R$ for its linear form in the dual variables. Set
+\[
+             F(T)=\sum_{R\in Z} L_R(T)^{q-1}.
+\]
+At a rational plane this is the parity of points outside. Thus for each $P\in E$ we have a polynomial identity
+\begin{equation}
+       F|_{H_P}=(L_U^{q-1}+L_V^{q-1})|_{H_P},\qquad H_P=\{L_P=0\},          \label{eq:onplane}
+\end{equation}
+where $U,V$ are arbitrary rational points other than $P$, one on each of its two rulings. Indeed both sides agree on rational points, and the degree is less than $q$. The right side is independent of the choices.
+
+\paragraph{Four good points cannot be coplanar.} Put one good point at $(\infty,\infty)$ in Segre coordinates. At a finite pair $(x,y)$ write $L_{xy}=A+xB+yC+xyD$, so $L_{\infty,\infty}=D$, $L_{\infty,y}=B+yD$ and $L_{x,\infty}=C+xD$. Representatives may be rescaled without affecting $F$. By~\eqref{eq:onplane}
+\[
+ F(A,B,C,0)=B^{q-1}+C^{q-1}.
+\]
+If $(x,y)$ is a further good point, we also have
+\[
+ F(xB+yC+xyD,B,C,D)=(B+yD)^{q-1}+(C+xD)^{q-1}.
+\]
+Differentiate the last identity in $D$ and set $D=0$. The term $xy\,\partial_A F$ vanishes by the first identity. Since $\partial_D F(A,B,C,0)$ is a sum of constants times $(q-2)$nd powers of linear forms, it is a square $J(A,B,C)^2$. Put $\nu=q/2-1$. Taking the polynomial square root gives
+\begin{equation}
+     J(xB+yC,B,C)=\sqrt y\,B^\nu+\sqrt x\,C^\nu.                     \label{eq:root}
+\end{equation}
+Here $\nu$ is odd since $q\ge4$. If three further good points lie on a plane with the point at infinity, its dual coordinates satisfy $D=0$ with $B,C\ne0$. Normalize $B=1$ and put $C=c$. Then $x+cy=z$ is fixed for the three points. Set $B=1$ in~\eqref{eq:root}, differentiate in the variable $C$, and evaluate at $c$ to obtain
+\begin{equation}
+     J_C(z,1,c)+y J_A(z,1,c)=\sqrt{x}\,c^{\nu-1}.                 \label{eq:deriv}
+\end{equation}
+Put $\alpha=J_C(z,1,c)$ and $\beta=J_A(z,1,c)$. Squaring gives
+\[
+     \beta^2 y^2+c^{2\nu-1}y+\alpha^2+zc^{2\nu-2}=0.
+\]
+The coefficient $c^{2\nu-1}$ is nonzero but the three $y$ values are distinct, a contradiction. This proves that $E$ is an arc.
+
+\paragraph{A further point has to be good.} Fix $X\in Z\setminus E$ and work in the three-dimensional subspace $H_X$. Subtract the proposed right side of~\eqref{eq:onplane} for $X$ from $F|_{H_X}$, calling the result $U_X$. For each $P\in E$, on $H_X\cap H_P$ the two right sides agree. We can take the two opposite corners of the rectangle with diagonal $X,P$ in both formulas, because neither ruling of $P$ contains $X$. Thus $U_X$ is divisible by $l_P=L_P|_{H_X}$. These linear factors are pairwise nonproportional, since the line through two good points is a secant of $S$ and cannot contain $X$.
+
+Suppose $U_X\ne0$. Then $g\le q-1$ and
+\[
+            U_X=R\prod_{P\in E} l_P,\qquad \deg R=q-1-g.
+\]
+Every second derivative of $U_X$ vanishes, since each term is a $(q-1)$st power of a linear form. At a simple crossing of $l_P,l_Q$, take two coordinates in which their minor is nonzero and evaluate the corresponding mixed derivative. Only the term differentiating those two factors survives. It follows that $R$ vanishes at the crossing.
+
+For fixed $P$ at most $j-1$ planes through $X,P$ can contain two further good points. Each such plane contains exactly three good points because $E$ is an arc. It cuts a nonsingular conic on $S$, since a tangent plane contains at most two good points. By~\eqref{eq:ruling} its intersection with $Z$ is odd, so it contains some point of $Z\setminus(E\cup\{X\})$. These witnesses are distinct for different planes, since the secant $PX$ contains no other point of $S$. Thus the projective line $l_P=0$ contains at least $g-1-2(j-1)$ simple crossings. This exceeds $q-1-g$ since $g=q-o(q)$ and $j=o(q)$. Consequently every $l_P$ divides $R$, a contradiction by degree.
+
+We conclude that $U_X=0$ for every $X$. Thus~\eqref{eq:ruling}
+holds at every point of $Z$. No two of them can share a ruling,
+by the tangent-plane comparison in Section~\ref{sec:correct}.
+All rulings have odd occupancy, so each has exactly one point.
+The argument with the square root now applies to all of $Z$,
+which is a full arc. Since $Z=D\triangle W$ with $|W|=O(h)$,
+this completes the proof of Proposition~\ref{prop:recover}
+and hence of Theorem~\ref{th:main}.
+
+\section{Recovering a curve in growing dimension}\label{sec:lift}
+
+Let $d\ge4$ and consider $m$ labelled columns of height $d+1$.
+Zero columns and projective repetitions are allowed.
+Call a set of $d$ indices \emph{bad} if some further index gives
+a dependent set of $d+1$ columns. Let $\rho$ be the fraction of
+bad $d$-sets. This use of unordered sets gives the same density as
+ordered tuples of distinct indices.
+
+\begin{thm}\label{th:lift}
+Suppose
+\[
+     d=o(\sqrt q),\qquad m=q+o(\sqrt q),\qquad \rho=o(q^{-1/2}).
+\]
+There is a normal rational curve over $k$ on which $m-o(q/d)$
+columns represent distinct points.
+\end{thm}
+
+The obvious induction would project from one point at a time.
+Even a small loss at each stage could be too large after $d$
+projections. Instead we project directly into three-space.
+We will see many related projections into four-space, each
+recovering one of the missing coordinates. The final improvement
+in the error comes from varying the projection itself.
+
+\subsection{Choosing the centres}
+
+For $|S|=d-3$ let $\rho_S$ be the conditional bad fraction
+among $d$-sets containing $S$. Its mean over uniform $S$ equals
+$\rho$. Choose $\varepsilon=\varepsilon_q\to0$ with
+$\rho\sqrt q=o(\varepsilon)$. Call $S$ good if
+$\rho_S\le\varepsilon/\sqrt q$. All but an $o(1)$ fraction are good.
+
+For good $S$ the columns on $S$ are independent.
+Pass to the quotient by their span. Among the remaining columns
+discard zeros and all columns with a proportional partner in this
+quotient. Every triple containing a discarded index is bad relative
+to $S$. Indeed either the dependence is already present or the
+partner provides the extra index. By choosing a random first
+member of the triple, the discarded fraction is at most $\rho_S$.
+Thus we retain $q+o(\sqrt q)$ distinct points of $\PG(3,q)$.
+
+Each bad triple among the retained points lifts to a bad $d$-set
+with $S$, so their ordered count is at most
+$\rho_S(m-d+3)_3=o(q^{5/2})$. Theorem~\ref{th:main}
+gives a full arc $A_S$ on which all but $o(\sqrt q)$ of the
+remaining labels land at distinct points. We always take a
+set of such labels with the claimed size, including all indices
+retained on the arc. The error is uniform over good $S$, for
+otherwise taking a worst $S$ along a subsequence would contradict
+Theorem~\ref{th:main}.
+
+For $|R|=d-4$ call $i\notin R$ a good extension if
+$R\cup\{i\}$ is good. Among the good $S$ we shall use those for
+which every $R=S\setminus\{i\}$ has at least $\sqrt q$ good
+extensions. Call these $S$ \emph{regular}. A uniformly sampled $S$
+is regular with probability $1-o(1)$. Indeed, the probability that
+it is good but fails this additional test is at most
+\[
+                    \frac{(d-3)\sqrt q}{m-d+4}=o(1)
+\]
+by exposing the other $d-4$ indices first in each of its
+$d-3$ positions.
+
+We will repeatedly use the fact that a hyperplane cannot contain
+$m-o(\sqrt q)$ columns. Otherwise the union bound would put
+a random $d$-set inside it with probability $1-o(1)$, and any such
+set is bad because there are further columns in the hyperplane.
+This applies to hyperplanes in any of the quotient spaces as well,
+by taking inverse images.
+
+\subsection{Recovering a quartic in four-space}
+
+\begin{lem}\label{lem:quartic}
+If $R$ has at least $\sqrt q$ good extensions, then in the quotient
+by $R$ there is a normal rational quartic $C_R$ containing all but
+$o(\sqrt q)$ labels at distinct points. Every good extension lies on
+$C_R$. For each such extension $i$, projection of $C_R$ from $i$
+after cancellation of the common linear factor at the centre gives the twisted cubic underlying $A_{R\cup\{i\}}$.
+\end{lem}
+
+\begin{proof}
+In this proof we identify an extension with its image in
+$\PG(4,q)$ and write $A_i=A_{R\cup\{i\}}$. For each good extension
+$i$ all but $o(\sqrt q)$ other labels project from $i$ to distinct
+points of $A_i$. Counting the ordered failures among the good
+extensions, there are two, say $P,U$, for which each projects to
+a retained point of the other's arc. In particular they give
+distinct points in the quotient by $R$.
+
+Project $A_P$ from the image of $U$ and $A_U$ from the image of
+$P$. Both projections take values in the same plane, the quotient
+by the line $PU$. They agree on $q-o(\sqrt q)$ distinct points
+there. In fact all but $o(\sqrt q)$ labels work for both projections
+and projection from a point of an arc is injective on the other
+points.
+
+A twisted cubic projected from one of its points gives a conic,
+with the point of projection contributing the missing parameter.
+This follows by dividing out the common linear factor in the
+three cubic forms. For an even-order model~\eqref{eq:model}, we
+may first move the projecting point to infinity by a projectivity
+on the first factor and its Frobenius transform on the second.
+Swapping the factors and reparametrizing replaces $i$ by $b-i$
+in~\eqref{eq:model}. Thus we can assume $e\le\sqrt{q/2}$ for
+large $q$, since $\gcd(i,b)=1$ excludes $i=b/2$ for $b>2$.
+The projected affine points are $(1,u,u^e)$, on the integral curve
+\begin{equation}\label{eq:translation}
+                    v_1^e=v_0^{e-1}v_2 .
+\end{equation}
+The product of the two projected degrees is at most $q/2$ for
+large $q$. Therefore the two plane curves coincide by B\'ezout.
+
+Use coordinates $[v:x:y]$ in four-space with $P,U$ the last two
+coordinate points. On the common projection the two arcs prescribe
+$x$ and $y$, respectively, after fixing the same representative
+of $v$. A change of the lift of plane coordinates can rescale
+the extra coordinate and add a linear form in $v$.
+
+If the common curve has degree $e>2$, its equation
+\eqref{eq:translation} has unique singular point $[0:0:1]$,
+and all smooth tangents meet at $[0:1:0]$. Hence the two coordinate
+systems for~\eqref{eq:translation} fix these two points separately.
+They are related by
+\[
+      v'_0=A v_0,\qquad v'_j=B_j v_j+C_jv_0\quad (j=1,2)
+\]
+with $AB_1B_2\ne0$. In either system the lift in~\eqref{eq:model}
+is $v_1v_2/v_0$, up to a nonzero scalar and a linear form.
+Consequently a nontrivial linear combination of $x,y$ is linear
+in $v$ on all the common affine points. This puts $m-o(\sqrt q)$
+labels in a hyperplane, which is impossible.
+
+We are left with a common conic. Write $v(z)$ for its three
+quadratic coordinates in a binary parameter $z$. The two cubic
+lifts prescribe
+\[
+                      x=f(z)/a(z),\qquad y=g(z)/b(z),
+\]
+where $f,g$ are binary cubics and $a,b$ are linear forms,
+with $\gcd(f,a)=\gcd(g,b)=1$. Indeed the three projected cubic
+coordinates have a common factor vanishing at the projecting
+point. The fourth coordinate does not vanish there. The two conic
+parametrizations are identified by a projectivity over $k$.
+This gives the formulas with the same $v(z)$ and parameter.
+
+If $a,b$ were proportional, a nontrivial linear combination of
+$x,y$ would again be linear in $v$, since the quotient of the
+space of cubics by the multiples of $a$ has dimension one.
+Otherwise
+\[
+                         [abv:bf:ag]
+\]
+uses five independent quartics, as is seen by evaluating at
+the zeros of $a$ and $b$. This is a normal rational quartic $C_R$
+with the required agreement.
+
+It remains important to include \emph{every} good extension.
+If one such $i$ were off $C_R$, projection from $i$ would give
+a nondegenerate curve of degree dividing four. Indeed the four
+quartics have no common zero, so the degree of the image times
+the degree of the map is four. This image shares $q-o(\sqrt q)$
+points with the curve of $A_i$, whose degree is three or $e+1$
+in~\eqref{eq:model}. In the latter case the affine coordinate $u$
+shows birationality, and the homogeneous forms have no common
+zero. The degree is at most $\sqrt q+1$ for large $q$ with our
+choice of exponent. The curves coincide by B\'ezout, but none of
+these degrees divides four. Thus $i$ is on the quartic.
+After cancellation of the linear factor at the centre, projection from $i$ gives a twisted cubic, which is the
+curve of $A_i$ by the same intersection argument.
+\end{proof}
+
+\subsection{All missing coordinates at once}
+
+\begin{proof}[Proof of Theorem~\ref{th:lift}]
+Take a regular $S$. Use coordinates $[v:x_1:\cdots:x_{d-3}]$
+with $S$ giving the last coordinate points, and $v(z)$ the four
+cubic coordinates of the full arc $A_S$ in the quotient.
+For each $i\in S$ project from $S\setminus\{i\}$. By
+Lemma~\ref{lem:quartic} the new coordinate is
+\[
+                   x_i=f_i(z)/a_i(z)
+\]
+for a quartic $f_i$ and a linear form $a_i$ with no common zero.
+As for the conic, this holds with a single binary parameter
+and the same representative $v(z)$ for all lifts.
+
+For any two coordinates, only $o(\sqrt q)$ labels fail one
+of their two formulas. Thus $a_i$ and $a_j$ are nonproportional
+for $i\ne j$, since otherwise some nontrivial combination of
+$x_i,x_j$ would be linear in $v$ and give a forbidden hyperplane.
+With $a_*=\prod_i a_i$, the $d+1$ coordinates
+\[
+          a_* v,\qquad (a_*/a_i) f_i\quad(i\in S)
+\]
+are independent binary forms of degree $d$. Indeed evaluation
+at the zero of $a_i$ isolates the $i$th extra coordinate, and
+the four entries of $v$ are independent. They give a normal
+rational curve through the points indexed by $S$.
+
+The total loss from all coordinate tests is $o(d\sqrt q)=o(q)$
+labels. Here the little-oh is uniform by the uniform estimate
+on good projections and the proof of Lemma~\ref{lem:quartic},
+which uses two of them at a time. We may also exclude the $O(d)$
+poles and the discarded labels of the original projection from $S$.
+The remainder gives $q-o(q)$ distinct points on the curve.
+
+The curve is the same for every regular $S$. Any two of them
+share $q-o(q)$ distinct points by intersecting the index sets of
+agreement. Distinct normal rational curves have at most $2d$
+common points. Indeed the first curve is cut out set-theoretically
+by the quadratic minors of its two-row Hankel matrix in suitable
+coordinates. Some such minor does not vanish identically on the
+second curve, where it gives a binary form of degree $2d$.
+Write $A$ for the common curve.
+If $t_0$ labels are zero or off $A$, then
+\[
+  1-o(1)=\Pr(S\text{ is regular})
+       \le\Pr(S\text{ avoids those labels})
+       \le(1-t_0/m)^{d-3}.
+\]
+It follows that $t_0=o(q/d)$. Finally let $b$ be the number of
+labels with a proportional partner. Every $d$-set containing
+such a label is bad, whether the partner lies inside or outside
+the set. Hence $1-\rho\le(1-b/m)^d$ and
+$b\le-(m/d)\log(1-\rho)=o(\sqrt q/d)$. Discarding repeated
+labels proves the assertion.
+\end{proof}
+
+\section{Hyperplanes through one exterior point}\label{sec:point}
+
+We now know how to find most of a curve inside a candidate for
+the minimum. How much does an extra point cost? Counting hyperplanes
+through such a point is a classical problem about normal rational
+curves. For fixed $d$ the leading estimate below also follows from
+Adriaensen~\cite[Proposition 5.9]{A}. We need uniformity as $d$
+grows and a comparison finer than the leading term.
+
+Write $A$ for the rational points of a normal rational curve,
+$X\notin A$, and $M_A(X)$ for the number of hyperplanes through
+$X$ containing $d$ points of $A$. Put $H=\binom qd/q$.
+A tangent means the projective tangent line at a point of $A$.
+
+\begin{prop}\label{prop:exterior}
+For $4\le d=o(\sqrt q)$, uniformly in $X$,
+\[
+    M_A(X)=H\bigl(1+O(d^2/q)\bigr),\qquad
+    \min_{X\notin A}M_A(X)=H_d(q)=H\bigl(1+O(q^{-2})\bigr)
+\]
+for all sufficiently large $q$. For such $q$, off the tangents $M_A(X)>H$.
+If $r$ points are removed from $A$, the number of counted
+hyperplanes lost is $O((rd+d^2)H/q)$.
+\end{prop}
+
+\subsection{Counting by the last root}
+
+Write $V_j=k[Y,Z]_j$ for the space of binary forms of degree $j$.
+Realize $A$ in $\PP(V_d^*)$ by evaluation at the points of
+$\PP^1(k)$. Call a nonzero functional on $V_j$ \emph{pure} if it
+is proportional to such an evaluation. For each $t\in\PP^1(k)$
+choose a linear form $l_t$ with root $t$. Our point $X$ is
+represented by a non-pure functional $L$ on $V_d$. A hyperplane
+through the curve points with distinct parameters $t_1,\ldots,t_d$
+contains $X$ if and only if
+\[
+                       L(l_{t_1}\cdots l_{t_d})=0 .
+\]
+The product is the only form with these roots up to scaling.
+
+Consider the $N=(q+1)_{d-1}$ ordered lists of $d-1$ distinct
+roots and put $g=\prod_{i=1}^{d-1}l_{t_i}$. Let $Z_0$ count
+the lists with $L(gV_1)=0$, and $R$ those with $L(g l_{t_1})=0$.
+Without the distinctness constraint on the last root there is
+one choice, or $q+1$ choices for the $Z_0$ exceptional lists.
+Each of the $d-1$ forbidden coincidences costs $R$ by symmetry.
+The coincidences are disjoint, even on exceptional lists. Thus
+\begin{equation}\label{eq:finalroot}
+                 d!\,M_A(X)=N+q Z_0-(d-1)R .
+\end{equation}
+The negative term is the one that singles out tangents.
+
+\subsection{How the functional changes}
+
+For a chosen root $t$ replace a functional $L'$ on $V_j$ by
+$L'(l_t\,\cdot)$ on $V_{j-1}$. We call this taking a contraction.
+If $L'$ is pure it stays pure until we choose its own parameter,
+when it becomes zero. If $L'$ is non-pure no choice makes it
+zero, since $l_t V_{j-1}$ is the kernel of evaluation at $t$.
+Consequently the linear map from $V_1$ that takes a factor to
+the contraction is injective. Its projective image is a line.
+For $j-1\ge2$ at most two points on this line are pure, since
+any three distinct evaluation points are independent.
+
+Choose the roots successively without replacement, allowing at
+most $d$ other forbidden parameters. A specified available choice
+has conditional probability at most $1/(q-2d)$. From a non-pure
+start of degree at most $d$, to be zero by degree one requires
+first becoming pure in degree at least two and then choosing that
+pure parameter. Summing over the ordered pair of steps gives
+\begin{equation}\label{eq:kill}
+ \Pr(\text{zero by degree one})\le \frac{2d^2}{(q-2d)^2}.
+\end{equation}
+In particular this bounds $Z_0/N$. If we continue to degree zero,
+one last choice can kill a nonzero functional of degree one.
+Hence from a non-pure start the probability of a zero final
+value is at most
+\[
+          \frac1{q-2d}+\frac{2d^2}{(q-2d)^2}
+                  =\frac{1+O(d^2/q)}q .
+\]
+From a pure start it is at most $d/(q-2d)$. These bounds do not
+depend on the positions of the forbidden parameters.
+
+\subsection{A double root}
+
+For $R$ we must start by multiplying by $l_t^2$ and then use
+$d-2$ distinct roots different from $t$. The contraction
+$L_t=L(l_t^2\,\cdot)$ vanishes identically if and only if $X$
+is on the tangent at $t$. Indeed the equations of hyperplanes
+containing this line are exactly the forms with a double root at
+$t$. Two different tangents are disjoint by interpolation of
+values and first derivatives at two points. If $X$ is on a
+tangent, all the other $L_t$ are non-pure. The nonzero coefficient
+of the first derivative at the contact point survives multiplication
+by a form nonvanishing there.
+
+Suppose now that $X$ is off the tangents. We claim that at most
+four values of $t$ give pure $L_t$, with one exception in which
+$R=0$. Put $X_j=L(Y^{d-j}Z^j)$. For $l_t=uY+vZ$ the coordinates
+of $L_t$ are
+\[
+       b_j=u^2X_j+2uv X_{j+1}+v^2 X_{j+2},
+                     \qquad 0\le j\le d-2 .
+\]
+Purity is equivalent to rank one of the matrix with rows
+$(b_0,\ldots,b_{d-3})$ and $(b_1,\ldots,b_{d-2})$. Its minors
+are binary quartics. We need only consider the case in which
+they vanish identically.
+
+Then both $(X_0,\ldots,X_{d-2})$ and $(X_2,\ldots,X_d)$
+are nonzero pure vectors. If $X_0\ne0$, replace $Z$ by
+$Z-(X_1/X_0)Y$. The hypothesis on all contractions is invariant
+under this change. Now $X_1=0$, so purity of the first vector
+gives $X_2=\cdots=X_{d-2}=0$. Purity of the second gives
+$X_{d-1}=0$ and $X_d\ne0$. At $u=v=1$ the two nonzero end
+coordinates with zeros in between contradict purity. Interchanging
+the variables disposes of $X_d\ne0$.
+
+If $X_0=X_d=0$, the first vector forces $X_1,\ldots,X_{d-3}$
+to vanish and the second forces $X_3,\ldots,X_{d-1}$ to vanish.
+Only $d=4$ with $X_2$ alone nonzero remains. Then
+$(v^2,2uv,u^2)$ is identically pure exactly in characteristic
+three. It is evaluation at $(v,-u)$, the root already used.
+The remaining roots must avoid it, and so $R=0$ in this case.
+
+\subsection{The comparison and the exact minimum}
+
+Off the tangents we have proved
+\[
+         R/N\le (1+O(d^2/q))/q ,
+\]
+since the at most four pure exceptions add $O(d/q^2)$.
+On a tangent the one identically zero contraction increases the
+bound to $(2+O(d^2/q))/q$. Together with~\eqref{eq:kill},
+identity~\eqref{eq:finalroot} gives the uniform estimate in the
+proposition, using
+\begin{equation}\label{eq:meanratio}
+       \frac{d!H}{N}
+        =\frac{(q-d+2)(q-d+1)}{q(q+1)}
+        =1-\frac{d-1}{q}\bigl(2+O(d/q)\bigr).
+\end{equation}
+More importantly, off the tangents the lower bound obtained by
+dropping $qZ_0$ in~\eqref{eq:finalroot} has ratio to $N$ at
+least $1-(1+O(d^2/q))(d-1)/q$. This is strictly greater than
+\eqref{eq:meanratio}.
+
+Move the contact of a tangent to infinity. Each of its exterior
+points is now $(0,\ldots,0,1,\lambda)$, and its cost counts the
+$d$-subsets of $k$ with sum $\lambda$, as in Section~\ref{sec:intro} \cite{HF,LL,XZ,LW}.
+The average is $H$. For a nontrivial additive character $\psi$ of $k$,
+\[
+        \prod_{u\in k}(1+\psi(u)z)
+         =\bigl(1-(-z)^p\bigr)^{q/p},
+\]
+because each $p$th root of unity occurs $q/p$ times. When $p\mid d$
+the coefficient of $z^d$ is $C$ of~\eqref{eq:subset}. Character
+orthogonality gives
+\[
+       \frac1q\left(\binom qd+C(q\,\mathbf 1_{\lambda=0}-1)\right).
+\]
+For $p\nmid d$ the nontrivial characters contribute zero.
+This proves the minimum assertion.
+
+For clarity, when $p\mid d$ and $h=d/p$,
+\[
+ \frac{|C|}{\binom qd}
+ \le \exp(2d^2/q)(d/q)^{d-h}.
+\]
+Indeed $(q)_d\ge q^d\exp(-2d^2/q)$ and $d!/h!\le d^{d-h}$.
+For $C>0$ the loss relative to $H$ is at most $2(d/q)^{d/2}$,
+which is $O(q^{-2})$ since the last power decreases on
+$4\le d<q/\mathrm e$. If $C<0$ then $p=2$ and $d/2$ is odd,
+so $d\ge6$. Even after multiplying by $q-1$ the loss is
+$O(q^{-2})$.
+
+Finally, to count the hyperplanes lost at an omitted point $t$,
+start with $L(l_t\,\cdot)$ and choose $d-1$ distinct further roots
+avoiding $t$. There are $\binom q{d-1}$ choices, of which a
+fraction $O(1/q)$ contribute for a non-pure contraction and
+$O(d/q)$ for a pure one. There are at most two pure choices of
+$t$ in all. Since $\binom q{d-1}/H=qd/(q-d+1)$, summing over
+the omitted points proves the final assertion of
+Proposition~\ref{prop:exterior}.\qed
+
+
+\section{Minimizing singular minors}\label{sec:minimum}
+
+\begin{proof}[Proof of Theorems~\ref{th:one} and~\ref{th:several}]
+As explained in Section~\ref{sec:intro}, we work along an arbitrary
+sequence with $d\ge3$, $a\ge1$ and $ad=o(\sqrt q)$. Set
+$m=q+1+a$ and $H=\binom qd/q$. We first need an upper bound
+accurate to an additive $o(H)$.
+
+Start with~\eqref{eq:nrc} and append $a$ independent uniform random
+vectors in $k^{d+1}$. For a fixed set of $d+1$ indices meeting
+the new part in $j\ge1$ indices, project away the span of its old
+columns. The remaining square random matrix is singular with
+probability
+\[
+        1-\prod_{i=1}^j(1-q^{-i})\le\sum_{i=1}^j q^{-i}
+                                                 \le 1/(q-1).
+\]
+Counting by the last new index, we obtain
+\begin{equation}\label{eq:trial}
+  \min B(M)\le\frac1{q-1}\sum_{i=1}^{a}\binom{q+i}d
+       \le aH(1+O(ad/q))=aH+o(H).
+\end{equation}
+Indeed each binomial ratio to $\binom qd$ is at most
+$(1+a/(q-d+1))^d$, and $a^2d/q=o(1)$.
+
+Let $M$ be a minimizer. The fraction of bad $d$-sets satisfies
+\[
+        \rho\le \frac{(d+1)B(M)}{\binom md}
+                =O(ad/q)=o(q^{-1/2}).
+\]
+For $d\ge4$ use Theorem~\ref{th:lift}. For $d=3$ discard zeros
+and all but one representative of each projective point. This
+costs at most $m\rho$ labels, since every triple meeting the
+discarded part was bad. The remaining set has size $q+o(\sqrt q)$
+and at most $24B(M)=o(q^{5/2})$ bad ordered triples. Apply
+Theorem~\ref{th:main}.
+
+In either case we have a full arc $A$, a normal rational curve
+when $d\ge4$. Choose one representative in $M$ per represented
+point of $A$ and denote the resulting set by $G$. Write
+\[
+        |G|=q+1-r,\qquad t=m-|G|=a+r=o(q/d).
+\]
+We count dependent sets using just one of the $t$ remaining
+labels. A genuine exterior point contributes at least
+\[
+         H\bigl(1-O(rd/q+d^2/q)\bigr)
+\]
+by Proposition~\ref{prop:exterior}, or by Lemma~\ref{lem:outside}
+and~\eqref{eq:delete} when $d=3$. A zero label or a copy of a
+point of $G$ contributes at least
+$\binom{|G|-1}{d-1}=(1-o(1))dH$. For this estimate use
+$\binom q{d-1}/H=qd/(q-d+1)$ and $rd/q=o(1)$.
+The sets counted for different labels are disjoint.
+
+Comparison with~\eqref{eq:trial} first gives $t\le(1+o(1))a$.
+It follows that the accumulated error satisfies
+\[
+          t(rd/q+d^2/q)=O(a^2d/q+ad^2/q)=o(1).
+\]
+We now have $tH-o(H)\le aH+o(H)$, so integrality gives $t=a$
+and $r=0$. Even a single zero or copy of an arc point would
+exceed the remaining allowance. Two proportional exterior labels
+would give an additional $\binom{q+1}{d-1}=(1+o(1))dH$ dependent
+sets using both labels. This is impossible as well. This proves
+Theorem~\ref{th:several} and~\eqref{eq:asymp}.
+
+When $a=1$, Proposition~\ref{prop:exterior} gives the exact
+minimum for $d\ge4$. For $d=3$ the lower bound in
+Lemma~\ref{lem:outside} equals $H_3(q)$. In all cases the
+construction in Section~\ref{sec:intro} attains it.
+\end{proof}
+
+The reduction to a full arc also gives exact answers with
+more than one extra column in some cases.
+
+\begin{cor}\label{cor:pair}
+For sufficiently large $q\equiv2\pmod3$ the minimum number
+of vanishing maximal minors of a four-row matrix with $q+3$
+columns is $(q-1)(q-2)/3$.
+\end{cor}
+\begin{proof}
+Theorem~\ref{th:several} and Lemma~\ref{lem:outside} give
+$2H_3(q)$ as a lower bound. To the twisted cubic add
+$(0,0,1,0)$ and $(0,1,0,0)$. Each costs $H_3(q)$, by the
+tangent construction and reversal of the coordinates. Modulo
+their span the cubic points become $(1,u^3)$ and $(0,1)$.
+They remain distinct since cubing permutes $k$. No dependent
+four-set uses both new points.
+\end{proof}
+
+
+\section{Common four-sets in two inversive planes}\label{sec:circles}
+
+We give two applications of the stability theorem. They use the
+scale $q^{5/2}$ for triples and do not follow from an exact
+classification of arcs alone.
+
+Let $Q\subset\PP^3$ be a smooth elliptic quadric over $k$.
+The classical inversive plane has $q^2+1$ points, namely $Q(k)$.
+Its circles are the nontangent plane sections, each with $q+1$
+rational points. No rational line contains three points of $Q(k)$.
+Thus three distinct points span a unique plane, which determines
+their circle. A set with no four points on a circle is an arc in
+$\PG(3,q)$. This correspondence also occurs in the study of
+one-point extensions of inversive planes~\cite[Theorem 2]{P}.
+
+\begin{cor}\label{cor:elliptic}
+For some absolute $c>0$ and all sufficiently large $q$,
+each $D\subset Q(k)$ with $|D|\ge q-c\sqrt q$ satisfies
+$T(D)\ge cq^{5/2}$.
+\end{cor}
+\begin{proof}
+Otherwise there would be a sequence with
+$|D|\ge q-o(\sqrt q)$ and $T(D)=o(q^{5/2})$.
+By Theorem~\ref{th:main} some full arc would have $q-o(\sqrt q)$
+points on $Q$. A twisted cubic can have at most six points on
+$Q$ unless it lies on $Q$. Containment is impossible. Frobenius
+interchanges the two rulings on the elliptic quadric, so a curve
+defined over $k$ has equal bidegrees and hence even degree.
+
+This deals with odd order. In even order take~\eqref{eq:model}
+and interchange the two factors if necessary, so that
+$e\le\sqrt q$. Indeed the inverse power on $k$ has exponent
+$2^{b-i}$. Substituting in a quadratic equation for $Q$
+gives a polynomial of degree at most $2e+2$ with more than that
+many roots. It is identically zero. If $e=2$ we have the cubic
+again. Otherwise the nine exponents $i'+ej'$ with
+$0\le i',j'\le2$ are distinct, so the only quadratic relation
+up to scale is $X_0X_3=X_1X_2$, defining a split quadric.
+\end{proof}
+
+\begin{cor}\label{cor:overlap}
+Let $\mathcal B$ be any family of $(q+1)$-subsets of $Q(k)$
+such that each triple belongs to exactly one member. For some
+absolute $\delta,\gamma>0$ and all sufficiently large $q$,
+after discarding any $\delta q^{3/2}$ points or fewer, at least
+$\gamma q^{11/2}$ four-element subsets of the retained points lie
+both on a classical circle and in some member of $\mathcal B$.
+\end{cor}
+\begin{proof}
+Every point belongs to the same number of members, by counting
+triples through it. Thus the average number discarded per member
+is at most $\delta q^{3/2}(q+1)/(q^2+1)$. For sufficiently small
+$\delta$, at least half the members retain $q-c\sqrt q$ points
+or more, with $c$ from Corollary~\ref{cor:elliptic}.
+In each such member every bad ordered triple extends to a
+four-set, and a four-set accounts for at most $24$ triples.
+There are $\binom{q^2+1}3/\binom{q+1}3=q(q^2+1)$ members.
+No four-set can occur in two of them.
+\end{proof}
+
+In the terminology of Shokri, Moura and Stevens~\cite[Table 1
+and Theorem 4.25]{SMS}, an anti-cocircular pair has no common
+four-set. Their table records a pair at $q=4$. Their construction
+for odd orders uses three truncated systems and forbids a
+four-set common to all three. Our obstruction concerns two
+systems, one classical, with almost all points retained.
+
+
+\appendix
+\section{Two layers of a norm graph}\label{sec:layers}
+
+We now use the four-sets in Corollary~\ref{cor:elliptic} to
+force copies of $K_{4,4}$. The argument keeps the row directions
+aligned while allowing a different permutation of labels at
+every direction. A final comparison explains why the alignment
+matters.
+
+Let $K=\F_{q^2}$, with norm $\mathrm N$ to $k$. For each
+$x\in\PP^1(K)$ choose a representative $v_x\in K^2\setminus\{0\}$.
+One layer has rows $(x,a)$ and columns $(y,b)$, where the directions
+$x,y$ belong to $\PP^1(K)$ and the labels $a,b$ belong to $k^*$.
+The edge rule is
+\[
+                         ab=\norm{\det(v_x,v_y)}.
+\]
+With the direction at infinity omitted on both sides this is the
+bipartite version of the quadratic projective norm graph of
+Alon, R\'onyai and Szab\'o~\cite{ARS}, up to changes of sign and
+scale. For more on common neighbourhoods in projective norm graphs
+see Bayer, M\'esz\'aros, R\'onyai and Szab\'o~\cite{BMRS}.
+
+Keep one row set with directions in $S\subset\PP^1(K)$ and take
+two disjoint full column layers. Choose an arbitrary permutation
+$\pi_{i,x}$ of $k^*$ for each $x\in S$ and each $i\in\{1,2\}$.
+In layer $i$ join a row to a column when
+\begin{equation}\label{eq:layer}
+                 \pi_{i,x}(a)b=\norm{\det(v_x,v_y)} .
+\end{equation}
+
+\begin{thm}\label{th:layers}
+There are absolute constants $\delta,\gamma>0$ such that the
+following holds for every sufficiently large prime power $q$.
+Omit at most $\delta q^{3/2}$ row directions and delete at most
+$\delta q^{9/2}$ individual edges from \eqref{eq:layer}. There remain
+at least $\gamma q^{17/2}$ copies of $K_{4,4}$ with two columns in
+each layer. A copy is counted once by its row and column sets.
+\end{thm}
+
+Omitting the columns at infinity costs at most $2(q-1)q^2$ edges,
+so the theorem also applies to affine layers with slightly smaller
+constants. The directions of the two copies are identified. The
+theorem makes no assertion for an arbitrary permutation of the
+directions in just one copy, or for general $K_{4,4}$-free graphs.
+
+\begin{proof}
+Realize the quadric as the rank-one locus in the projective space
+of Hermitian $2$ by $2$ matrices over $K$. A direction $x$ gives the
+point represented by $V_x=v_xv_x^*$, with star denoting conjugate
+transpose. Conversely a rank-one Hermitian matrix is a $k^*$-multiple
+of some $V_x$. The determinant is a nondegenerate quadratic form
+with polar form
+\[
+ \langle V_x,V_y\rangle=\det(V_x+V_y)-\det V_x-\det V_y
+                        =\norm{\det(v_x,v_y)} .
+\]
+In particular distinct points are never mutually orthogonal, so
+the quadric is elliptic.
+
+A column gives a nonzero isotropic vector $W=V_y/b$.
+Its label at $x\ne y$ is obtained by applying $\pi_{i,x}^{-1}$ to
+$\langle V_x,W\rangle$. The point $y$ is called its centre.
+Given three rows in distinct directions, the possible columns of
+one layer lie on the intersection of the determinant cone with the
+affine line given by their three independent linear conditions.
+The line has direction $Z$ perpendicular to their plane $H$.
+Since $H$ is nontangent, $\det Z\ne0$, and there are at most two
+columns. Rows sharing a direction have disjoint neighbourhoods,
+so each layer is $K_{3,3}$-free.
+
+If $W$ is one solution, the equation for the other is
+\[
+ \det(W+t Z)=t\langle W,Z\rangle+t^2\det Z=0 .
+\]
+Hence there is a distinct second solution exactly when the centre
+is off $H$. This second column agrees with $W$ throughout $H$,
+wherever the labels are defined. It depends only on $W$ and $H$.
+We call it the companion column.
+
+Suppose the theorem fails. By choosing the two constants tending
+to zero we get a sequence with $o(q^{3/2})$ omitted directions,
+$o(q^{9/2})$ deleted edges and $o(q^{17/2})$ surviving copies. Sample one
+column independently and uniformly from each full layer. Let $D$
+be the set of directions in which they have a common surviving row.
+There is at most one such row per direction. Take $Y$ to be the set
+of their centres. Before the edge deletions, the mean size is
+\[
+             \frac{|S|}{q-1}\left(\frac{q^2}{q^2+1}\right)^2.
+\]
+Indeed for a given row there are $q^2$ adjacent columns out of
+$v=(q^2+1)(q-1)$ in each layer. Each deletion costs at most
+$q^2/v^2$ in the mean. Thus
+$\EE |D|\ge q-o(\sqrt q)$.
+
+Write $T_Y$ for the number of ordered triples of distinct points
+of $D$ whose plane meets $Y$, whether or not it contains a fourth
+point of $D$. Let $T_0$ count bad ordered triples whose plane
+avoids $Y$. Thus $T(D)\le T_Y+T_0$.
+
+We have $\EE T_Y=O(q^2)$. For a fixed triple of directions the
+probability that the first centre lies on their circle is
+$(q+1)/(q^2+1)$. Once the first column is fixed, at most two
+columns in the other layer agree there. Sum over the triples and
+interchange the layers.
+
+We claim $\EE T_0=o(q^{5/2})$. Consider a plane off $Y$ with $l\ge4$
+points of $D$. Let $u$ of them retain both companion incidences.
+If $u\ge4$ and $u\ge l/2$, its $(l)_3$ ordered triples are bounded
+in number by a constant times $\binom u4$. Each such quadruple
+gives a surviving copy. Its plane is determined by the rows, and
+only four choices of the sampled columns can give this copy.
+Consequently this case contributes at most a constant times the
+number of copies divided by $v^2$.
+
+Otherwise at least a quarter of the $l$ points have a deleted
+companion incidence. It suffices to count triples whose first point
+has one, and multiply by four. Fix a deleted edge at a column $W'$
+and a row of direction $x_0$. The sampled column $W$ in its layer
+must agree at that row, leaving at most $q^2$ choices.
+The plane is forced to be $(W-W')^\perp$, and the other two
+directions have at most $q^2$ ordered choices on it. There are at
+most two choices of the other sampled column matching those three
+rows. The expected contribution per deletion is therefore
+$O(q^4/v^2)=O(q^{-2})$. The bounds on copies and deletions prove
+the claim.
+
+The mean size alone need not control the deficit. For $m=|D|>q+3$,
+however, \eqref{eq:pencil} gives $m-q-3\le T(D)/q^2$. Hence
+\[
+    \EE (m-q)_+\le 3+\EE T(D)/q^2=o(\sqrt q),\qquad
+    \EE (q-m)_+=\EE (m-q)_++q-\EE m=o(\sqrt q).
+\]
+Some outcome therefore has
+$(q-m)_+/\sqrt q+T(D)/q^{5/2}=o(1)$, contradicting
+Corollary~\ref{cor:elliptic}.
+\end{proof}
+
+For comparison, independent uniform choices of the permutations
+in the full model give expected copy count
+\[
+      q(q^2+1)\binom{q+1}{4}\frac{q^2}4 .
+\]
+Indeed for each circle there are $q(q-1)^2/2$ companion pairs per
+layer, by pairing the columns whose centres lie off the circle.
+Each pair of pairs agrees on four specified directions with
+probability $(q-1)^{-4}$. Conversely a copy supplies a unique
+circle, since in either layer the difference of its two column
+vectors annihilates all four directions. Thus there is a factor
+of order $\sqrt q$ between our lower bound and this expectation.
+
+\subsection{How far can the directions move?}
+
+The identification of directions can be relaxed in a specific way.
+Let $Q$ now denote the quadratic form defining the cone, $B$ its
+polar form and $U$ the set of nonzero null vectors. The preceding
+construction uses the matrix
+\[
+                     C(X,W)=\mathbf1_{\{B(X,W)=1\}}
+                       \qquad(X,W\in U).
+\]
+Indeed take $X=V_x/\pi_{i,x}(a)$ and $W=V_y/b$ in layer $i$.
+Consider two copies with global row labels $r$ and arbitrary
+bijections $\rho_i$ from these labels to $U$. The column sets
+are separate, so we can rename the columns within each copy.
+
+Suppose an invertible $\sigma$-semilinear map $L$ satisfies
+$Q(LX)=c\,\sigma(Q(X))$ for some $c\ne0$. If
+$[\rho_2(r)]=[L\rho_1(r)]$ outside $b$ rows, the conclusion of
+Theorem~\ref{th:layers} persists with $2bq^2$ charged to the
+edge-deletion budget. To see this, use
+$C(LX,c^{-1}LW)=C(X,W)$ to remove $L$ by reindexing.
+Off the exceptions the row map now preserves each direction
+and is injective within it. Extend these partial injections to
+permutations of the nonzero scalars. Deleting all incidences at
+the exceptional rows costs at most $2bq^2$ and makes this model
+agree with the given one on the other rows.
+
+Arbitrary permutations of directions behave differently.
+For $q$ even use the equivalent elliptic form
+\[
+ Q(X)=\operatorname{Tr}_{\F_{q^2}/k}(X^{q^2+1})
+                    \qquad(X\in\F_{q^4}).
+\]
+Then $U=\{X\ne0:X^{q^2+1}\in k^*\}$ is a multiplicative group of
+order $(q-1)(q^2+1)$. The power map $\phi(X)=X^{q+1}$ permutes it.
+Consider layers obtained by permuting the row indices of
+this polar-form model. We will only use that the indicated
+direction permutations are iterates of $[\phi]$.
+
+\begin{cor}\label{cor:iterates}
+For sufficiently large even $q$, take any three full layers
+with row directions $[\phi^{j_i}(X)]$, where the exponents
+$j_i$ are arbitrary nonnegative integers. Allow arbitrary permutations
+of the labels within each direction. Two of the three layers
+together contain $\Omega(q^{17/2})$ mixed copies of $K_{4,4}$.
+\end{cor}
+\begin{proof}
+On the quotient $U/k^*$ of order $q^2+1$,
+$(q+1)^2\equiv 2q\pmod{q^2+1}$. Thus on directions the second
+iterate is induced by $X\mapsto X^{2q}$, a field automorphism
+preserving $Q$ up to the same field automorphism on $k$.
+Two of the three exponents have the same parity. Their relative
+direction map is induced by an iterate of this semilinear map,
+so the preceding reduction applies with $b=0$.
+\end{proof}
+
+\paragraph{Comparison with a two-layer construction.}
+For the specific row maps $X\mapsto X$ and $X\mapsto\phi(X)$,
+the two layers can be concatenated without a $K_{4,4}$
+\cite[Theorem~2 and Section~2]{Q}. Thus the distinction between
+two and three layers is sharp in this family. The proof of
+the three-layer assertion uses only the counting argument above.
+
+\subsection*{Checks and open questions}
+
+Is the minimum of Theorem~\ref{th:one} still given by the best
+Roth--Lempel extension when $d$ grows faster than $\sqrt q$
+but $d=o(q)$? Even for $d=3$ the exact cost of adding several
+points depends on how many planes contain two of them. In the
+two-layer problem there is a gap between the lower bound of
+Theorem~\ref{th:layers} and the expected count of order $q^9$.
+
+The proofs do not use computation. The accompanying scripts test
+the last-root identity and the tangent counts, the incidences and
+deletions in small norm graphs, and the exact arc condition in
+a few small inversive planes. For example, enumerating sets
+in $Q(k)$ with no four coplanar gives the following maxima.
+\[
+\begin{array}{c|rrrrrrr}
+ q&3&4&5&7&8&11&13\\ \hline
+ \text{maximum}&5&5&6&6&7&9&10
+\end{array}
+\]
+For this enumeration one may prescribe three distinct points.
+The projective group on $\PP^1(K)$ acts transitively on ordered
+triples, and the map $V\mapsto gVg^*$ in the Hermitian model
+preserves the quadric up to scale. The script lists all circles
+as plane sections, checks that each triple occurs exactly once,
+and extends the fixed triple in increasing order, excluding the
+remaining points of every circle through three selected points.
+
+\paragraph{Disclosure.}
+AI assisted with the exploration of constructions, derivation and
+review of proofs, finite computations and preparation of the text.
+The arguments are mathematical proofs on paper. No formal proof
+assistant is used.
+
+
+\begin{thebibliography}{CHWZ}
+
+\bibitem[A]{A}
+S.~Adriaensen, Intersection problems for linear codes and
+polynomials over finite fields, preprint (2025).
+\arxiv{2512.07547v2}.
+
+\bibitem[ARS]{ARS}
+N.~Alon, L.~R\'onyai and T.~Szab\'o,
+Norm-graphs: variations and applications,
+\emph{J. Combin. Theory Ser. B} \textbf{76} (1999), 280--290.
+\printdoi{10.1006/jctb.1999.1906}.
+
+\bibitem[AS1]{AS1}
+Alswek123, A Lean 4 formalization of Balister--Bollob\'as--F\"uredi--Thompson
+Conjecture 11 on odd secants in finite projective planes,
+public research archive (16 December 2026). \printdoi{10.5281/zenodo.25289402}.
+
+\bibitem[AS2]{AS2}
+Alswek123, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/arcs/odd/larger}{Minimum symmetric differences beyond $q+2$ lines},
+research draft in the public archive \texttt{no-three-in-line-ordered-sweeps},
+commit \texttt{cd104994} (2026).
+
+\bibitem[AS3]{AS3}
+Alswek123, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/cd104994c78e1ee00438546f65556e89fe9f1cdb/followup/arcs/odd/inverse}{Divisibility and odd secants in finite projective planes},
+research draft in the same archive, commit \texttt{cd104994} (2026).
+
+\bibitem[BBFT]{BBFT}
+P.~Balister, B.~Bollob\'as, Z.~F\"uredi and J.~Thompson,
+Minimal symmetric differences of lines in projective planes,
+\emph{J. Combin. Des.} \textbf{22} (2014), 435--451.
+\printdoi{10.1002/jcd.21390}. \arxiv{1303.4117}.
+
+\bibitem[BC]{BC}
+S.~Ball and B.~Csajb\'ok,
+On sets of points with few odd secants,
+\emph{Combin. Probab. Comput.} \textbf{29} (2020), 31--43.
+\printdoi{10.1017/S0963548319000245}.
+
+\bibitem[BL]{BL}
+S.~Ball and M.~Lavrauw, Planar arcs,
+\emph{J. Combin. Theory Ser. A} \textbf{160} (2018), 261--287.
+\printdoi{10.1016/j.jcta.2018.06.015}.
+
+\bibitem[BDMP]{BDMP}
+D.~Bartoli, A.~A.~Davydov, S.~Marcugini and F.~Pambianco,
+On planes through points off the twisted cubic in $\PG(3,q)$
+and multiple covering codes,
+\emph{Finite Fields Appl.} \textbf{67} (2020), 101710.
+\printdoi{10.1016/j.ffa.2020.101710}. \arxiv{1909.00207v2}.
+
+\bibitem[BMRS]{BMRS}
+T.~Bayer, T.~M\'esz\'aros, L.~R\'onyai and T.~Szab\'o,
+Subgraphs of the projective norm graph,
+\emph{Forum Math. Sigma} \textbf{14} (2026), e121.
+\printdoi{10.1017/fms.2026.10245}.
+
+\bibitem[CG]{CG}
+L.~R.~A.~Casse and D.~G.~Glynn,
+The solution to Beniamino Segre's problem $I_{r,q}$,
+$r=3$, $q=2^h$,
+\emph{Geom. Dedicata} \textbf{13} (1982), 157--163.
+\printdoi{10.1007/BF00147659}.
+
+\bibitem[CCMP]{CCMP}
+M.~Ceria, A.~Cossidente, G.~Marino and F.~Pavese,
+On near-MDS codes and caps,
+\emph{Des. Codes Cryptogr.} \textbf{91} (2023), 1095--1110.
+\printdoi{10.1007/s10623-022-01141-0}. \arxiv{2106.03402}.
+
+\bibitem[CHWZ]{CHWZ}
+B.~Chen, J.~Huang, H.~Wu and G.~Zhang,
+The linear MDS conjecture, preprint (2026).
+\arxiv{2612.43509v2}.
+
+\bibitem[CLNZ]{CLNZ}
+Y.~Chen, X.~Liu, J.~Nie and J.~Zeng,
+Random Tur\'an and counting results for general position sets over
+finite fields, \emph{Sci. China Math.} \textbf{68} (2025), 3043--3062.
+\printdoi{10.1007/s11425-024-2384-x}.
+See also \arxiv{2309.07744}, Theorem A.3.
+
+\bibitem[D]{D}
+P.~Deligne, La conjecture de Weil. II,
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{52} (1980), 137--252.
+\printdoi{10.1007/BF02684780}.
+
+\bibitem[HD1]{HD1}
+D.~Han and L.~Duan, Arcs of size $q+1$ in odd characteristic,
+preprint (2026). \arxiv{2612.37589}.
+
+\bibitem[HD2]{HD2}
+D.~Han and L.~Duan, Arcs of size $q+1$ in characteristic two,
+preprint (2026). \arxiv{2612.37627}.
+
+\bibitem[HF]{HF}
+D.~Han and C.~Fan, Roth--Lempel NMDS codes of non-elliptic-curve type,
+\emph{IEEE Trans. Inform. Theory} \textbf{69} (2023), 5670--5675.
+\printdoi{10.1109/TIT.2023.3272384}.
+
+\bibitem[K]{K}
+M.~Kosters, The subset sum problem for finite abelian groups,
+\emph{J. Combin. Theory Ser. A} \textbf{120} (2013), 527--530.
+\printdoi{10.1016/j.jcta.2012.10.006}.
+
+\bibitem[LL]{LL}
+Z.~Liang and Q.~Liao, Two classes of NMDS codes from Roth--Lempel codes,
+preprint (2025). \arxiv{2506.19346}.
+
+\bibitem[LW]{LW}
+J.~Li and D.~Wan, On the subset sum problem over finite fields,
+\emph{Finite Fields Appl.} \textbf{14} (2008), 911--929.
+\printdoi{10.1016/j.ffa.2008.05.003}.
+
+\bibitem[P]{P}
+T.~Penttila,
+\href{https://ajc.maths.uq.edu.au/pdf/8/ocr-ajc-v8-p53.pdf}
+{One-point extensions of finite inversive planes},
+\emph{Australas. J. Combin.} \textbf{8} (1993), 53--54.
+
+\bibitem[Q]{Q}
+B.~Quintero, Separating the Tur\'an numbers of $K_{3,3}$ and
+$K_{4,4}$, preprint (2026). \printdoi{10.5281/zenodo.25788968}.
+
+\bibitem[RL]{RL}
+R.~M.~Roth and A.~Lempel, A construction of non-Reed--Solomon
+type MDS codes, \emph{IEEE Trans. Inform. Theory} \textbf{35} (1989),
+655--657. \printdoi{10.1109/18.30988}.
+
+\bibitem[SMS]{SMS}
+K.~Shokri, L.~Moura and B.~Stevens, Existence of 3 anti-cocircular
+truncated M\"obius planes and constructions of strength-4 covering
+arrays, preprint. \arxiv{2510.13122v3}.
+
+\bibitem[ST]{ST}
+L.~Storme and J.~A.~Thas, M.D.S. codes and arcs in $\PG(n,q)$
+with $q$ even: an improvement of the bounds of Bruen, Thas, and
+Blokhuis, \emph{J. Combin. Theory Ser. A} \textbf{62} (1993), 139--154.
+\printdoi{10.1016/0097-3165(93)90076-K}.
+
+\bibitem[T]{T}
+J.~A.~Thas,
+\href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/593}
+{M.D.S. codes and arcs in projective spaces: a survey},
+\emph{Le Matematiche} \textbf{47} (1992), 315--328.
+
+\bibitem[WZ]{WZ}
+D.~Wan and D.~Zhang, Betti number bounds for varieties and
+exponential sums, \emph{Adv. Math.} \textbf{490} (2026), 110852.
+\printdoi{10.1016/j.aim.2026.110852}. \arxiv{2501.12623}.
+
+\bibitem[WS]{WS}
+Zs.~Weiner and T.~Sz\H{o}nyi, On the stability of sets of even type,
+\emph{Adv. Math.} \textbf{267} (2014), 381--394.
+\printdoi{10.1016/j.aim.2014.09.007}.
+
+\bibitem[XZ]{XZ}
+H.~Xu and H.~Zhou, Analysis of Roth--Lempel codes,
+\emph{IEEE Trans. Inform. Theory} \textbf{72} (2026), 246--252.
+\printdoi{10.1109/TIT.2025.3626824}.
+\end{thebibliography}
+\end{document}

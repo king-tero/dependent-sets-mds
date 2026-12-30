@@ -1,0 +1,109 @@
+{
+  "cases": [
+    {
+      "affine": false,
+      "charge_bound": 162,
+      "columns_per_layer": 20,
+      "copies": 180,
+      "deletions": 0,
+      "irregular_deletions": false,
+      "max_charge": 0,
+      "ordinary_ordered_triples": 17280,
+      "plane_copy_count": 720,
+      "q": 3,
+      "rows": 20
+    },
+    {
+      "affine": false,
+      "charge_bound": 162,
+      "columns_per_layer": 20,
+      "copies": 4,
+      "deletions": 63,
+      "irregular_deletions": true,
+      "max_charge": 76,
+      "ordinary_ordered_triples": 4104,
+      "plane_copy_count": 16,
+      "q": 3,
+      "rows": 20
+    },
+    {
+      "affine": true,
+      "charge_bound": 162,
+      "columns_per_layer": 20,
+      "copies": 72,
+      "deletions": 36,
+      "irregular_deletions": false,
+      "max_charge": 48,
+      "ordinary_ordered_triples": 7776,
+      "plane_copy_count": 288,
+      "q": 3,
+      "rows": 18
+    },
+    {
+      "affine": true,
+      "charge_bound": 162,
+      "columns_per_layer": 20,
+      "copies": 2,
+      "deletions": 87,
+      "irregular_deletions": true,
+      "max_charge": 48,
+      "ordinary_ordered_triples": 1992,
+      "plane_copy_count": 8,
+      "q": 3,
+      "rows": 18
+    },
+    {
+      "affine": false,
+      "charge_bound": 512,
+      "columns_per_layer": 51,
+      "copies": 1533,
+      "deletions": 0,
+      "irregular_deletions": false,
+      "max_charge": 0,
+      "ordinary_ordered_triples": 118368,
+      "plane_copy_count": 6132,
+      "q": 4,
+      "rows": 51
+    },
+    {
+      "affine": false,
+      "charge_bound": 512,
+      "columns_per_layer": 51,
+      "copies": 92,
+      "deletions": 274,
+      "irregular_deletions": true,
+      "max_charge": 158,
+      "ordinary_ordered_triples": 30288,
+      "plane_copy_count": 368,
+      "q": 4,
+      "rows": 51
+    },
+    {
+      "affine": true,
+      "charge_bound": 512,
+      "columns_per_layer": 51,
+      "copies": 1053,
+      "deletions": 96,
+      "irregular_deletions": false,
+      "max_charge": 210,
+      "ordinary_ordered_triples": 84312,
+      "plane_copy_count": 4212,
+      "q": 4,
+      "rows": 48
+    },
+    {
+      "affine": true,
+      "charge_bound": 512,
+      "columns_per_layer": 51,
+      "copies": 64,
+      "deletions": 339,
+      "irregular_deletions": true,
+      "max_charge": 132,
+      "ordinary_ordered_triples": 21420,
+      "plane_copy_count": 256,
+      "q": 4,
+      "rows": 48
+    }
+  ],
+  "status": "PASS"
+}
